@@ -779,6 +779,17 @@
     }
   }
 
+  function initMinis() {
+    (C.minis || []).forEach((m, i) => {
+      const h = document.querySelector("#" + m.secao + " .room-head");
+      if (!h || !m.foto) return;
+      const f = el("figure", "mini " + (i % 2 ? "esq" : "dir"));
+      const img = el("img"); img.src = m.foto; img.alt = m.legenda || ""; img.loading = "lazy";
+      f.append(img, el("figcaption", "", m.legenda || ""));
+      h.insertBefore(f, h.firstChild);
+    });
+  }
+  initMinis();
   initEntrada(); initHistoria(); initEvento(); initFiltros(); initRecadoForm(); initRsvp(); initAlbum(); initPlanta(); initCapsula(); initConselhos();
   carregar();
 })();

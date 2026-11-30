@@ -504,3 +504,12 @@ body.trancada .volta-planta{display:none!important}
 
 .cap-foto.larga{aspect-ratio:870/545;max-height:none;background:#f7f4ee}
 .cap-foto.larga img{object-fit:contain}
+
+.room-head::after{content:"";display:table;clear:both}
+.mini{float:right;width:150px;margin:0 0 16px 28px;background:#fff;padding:8px 8px 6px;box-shadow:0 8px 20px rgba(60,35,20,.18),0 1px 3px rgba(60,35,20,.12);transform:rotate(4deg);position:relative}
+.mini.esq{transform:rotate(-3deg)}
+.mini::before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:20px;margin-left:-30px;background:rgba(252,138,45,.45);transform:rotate(-4deg)}
+.mini.esq::before{background:rgba(158,152,32,.45);transform:rotate(3deg)}
+.mini img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.mini figcaption{font:600 17px/1.1 var(--hand);color:var(--tinta-2,#6b5a50);text-align:center;margin-top:6px}
+@media (max-width:640px){.mini{width:108px;margin:0 0 10px 14px}.mini figcaption{font-size:14px}}
