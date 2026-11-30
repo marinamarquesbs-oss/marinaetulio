@@ -194,7 +194,7 @@
         cel.appendChild(tela); f.appendChild(cel);
         ["♥", "♥", "♥"].forEach((h, k) => { const s = el("span", "cor-flutua", h); s.style.left = (18 + k * 30) + "%"; s.style.animationDelay = k * 1.1 + "s"; f.appendChild(s); });
       }
-      else { f.classList.add("ph"); f.style.background = "linear-gradient(150deg," + PASTEIS[i % 5] + "," + PASTEIS[(i + 2) % 5] + ")"; f.appendChild(el("span", "", "foto do capítulo " + (i + 1))); }
+      else { f.classList.add("ph"); f.style.background = "linear-gradient(150deg," + PASTEIS[i % 5] + "," + PASTEIS[(i + 2) % 5] + ")"; f.insertAdjacentHTML("beforeend", '<svg class="ph-casa" viewBox="0 0 120 110" aria-hidden="true"><path d="M10 52 60 12l50 40"/><path d="M22 44v56h76V44"/><path class="cor" d="M60 88c-14-9-20-16-20-23a9 9 0 0 1 20-3 9 9 0 0 1 20 3c0 7-6 14-20 23z"/></svg>'); }
       const t = el("div", "cap-txt");
       t.append(el("p", "cap-num", "Capítulo " + (ROMANOS[i] || i + 1)), el("h3", "", c.titulo));
       if (c.quando) t.appendChild(el("p", "cap-quando", c.quando));

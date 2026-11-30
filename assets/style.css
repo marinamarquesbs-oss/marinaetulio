@@ -498,3 +498,6 @@ body.trancada .volta-planta{display:none!important}
 .g2-fim strong{font-weight:500;font-style:italic;color:var(--ameixa)}
 .g2-fim .g2-assina{font:400 38px/1 var(--script);color:var(--ameixa);margin:18px 0 0}
 @media (max-width:760px){.g2-nomes{flex-direction:column;gap:2px}.g2-nomes .sep{display:none}.g2-fe{grid-template-columns:1fr}.grat2{margin-bottom:64px}.g2-card{padding:22px 20px 18px}.g2-card p{font-size:17px}}
+
+.cap-foto.ph .ph-casa{width:96px;height:88px;fill:none;stroke:var(--ameixa);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.cap-foto.ph .ph-casa .cor{fill:var(--rosa-forte);stroke:var(--rosa-forte)}
