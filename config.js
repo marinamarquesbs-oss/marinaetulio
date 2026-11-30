@@ -60,6 +60,8 @@ window.CASA = {
 
   // Nossa história em capítulos. Textos são rascunhos: editem à vontade.
   historia: [
+    { titulo: "Lá atrás", quando: "", foto: "assets/fotos/pequenos.jpg", larga: true,
+      texto: "Olha esses dois. Ela, com cachinho e sorriso de quem já sabia das coisas. Ele, de boné, desconfiado do fotógrafo. Cada um no seu canto, sem imaginar que um dia iam dividir a mesma casa, o mesmo café e o mesmo Galo. Deus já estava escrevendo." },
     { titulo: "Do match ao réveillon", quando: "", foto: "assets/fotos/reveillon.jpg",
       texto: "Um aplicativo, uma conversa que não acabava e aquela sensação de que ia dar em alguma coisa. Com duas semanas de conversa, a gente fez o que ninguém sensato faria: viajou junto no ano novo. Foram 9 dias de viagem, e a gente voltou sabendo que era pra valer. A decisão mais imprudente e mais certa das nossas vidas." },
     { titulo: "No Topo do Mundo", quando: "13 de fevereiro de 2026", foto: "assets/fotos/topo-do-mundo.jpg",

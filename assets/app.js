@@ -182,7 +182,7 @@
     (C.historia || []).forEach((c, i) => {
       const art = el("article", "cap");
       const f = el("div", "cap-foto");
-      if (c.foto) { const img = el("img"); img.src = c.foto; img.alt = c.titulo; img.loading = "lazy"; f.appendChild(img); }
+      if (c.foto) { if (c.larga) f.classList.add("larga"); const img = el("img"); img.src = c.foto; img.alt = c.titulo; img.loading = "lazy"; f.appendChild(img); }
       else if (c.ilustracao === "match") {
         // sem foto juntos ainda: um celular com a primeira conversa
         f.classList.add("ilu-match");
