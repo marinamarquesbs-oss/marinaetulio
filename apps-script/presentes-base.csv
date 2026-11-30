@@ -69,14 +69,10 @@ p67,item,"Kit vassoura, rodo e pá",O começo de tudo,80,,,,,0,,Limpeza e lavand
 p68,item,Lixeiras pra casa,Kit com 3,120,,,,,0,,Limpeza e lavanderia
 p69,item,Escada dobrável,"3 degraus, pra trocar lâmpada",200,,,,,0,,Limpeza e lavanderia
 p70,item,Caixa de ferramentas,Pra pendurar os quadros,150,,,,,0,,Limpeza e lavanderia
-p71,item,Kit churrasco,"Faca, garfo e pegador",150,,,,,0,,Terraço
-p72,item,Tábua de carne,"Grande, de madeira",100,,,,,0,,Terraço
-p73,item,Cooler,Pra cerveja estar sempre gelada,200,,,,,0,,Terraço
-p74,item,Copos de chopp,Kit com 6,90,,,,,0,,Terraço
-p75,item,Cordão de luz,Pras noites no terraço,90,,,,,0,,Terraço
-p76,item,Par de cadeiras de área externa,Pro pôr do sol lá em cima,600,,,,,0,,Terraço
-p77,item,Rede,Pra preguiça de domingo,180,,,,,0,,Terraço
-p78,item,Vasos grandes,Pras plantas do terraço,150,,,,,0,,Terraço
+p71,item,Kit churrasco,"Faca, garfo e pegador",150,,,,,0,,Cozinha
+p72,item,Tábua de carne,"Grande, de madeira",100,,,,,0,,Cozinha
+p73,item,Cooler,Pra cerveja estar sempre gelada,200,,,,,0,,Cozinha
+p74,item,Copos de chopp,Kit com 6,90,,,,,0,,Cozinha
 c79,cota,Primeira compra do mercado,Pra encher a despensa,100,,,,,0,,
 c80,cota,Jantar a dois,Pra comemorar a casa nova,150,,,,,0,,
 c81,cota,Plantas pra casa,Verde em todos os cômodos,60,,,,,0,,
@@ -84,10 +80,7 @@ c82,cota,Quadro pra sala,Pra parede ganhar personalidade,120,,,,,0,,
 c83,cota,Ingresso pro Galo,Programa de casal garantido,80,,,,,0,,
 c84,cota,Viagem pro casal,Pra próxima aventura a dois,200,,,,,0,,
 c85,cota,Primeira pizza na casa nova,Pra estrear a mesa,60,,,,,0,,
-c86,cota,Móveis do terraço,Pra lá em cima ficar pronto pra receber,250,,,,,0,,
 p87,item,Terceiro jogo de cama queen,Reserva pra nunca faltar,250,,,,,0,,Quarto
-p88,item,Jogo de cama de solteiro,Pro quarto de hóspedes,150,,,,,0,,Quarto
-p89,item,Travesseiros pras visitas,Par,150,,,,,0,,Quarto
 p90,item,Toalhas pras visitas,2 de banho e 2 de rosto,120,,,,,0,,Banheiro
 p91,item,Canecas,"Kit com 6, pro café da manhã",80,,,,,0,,Mesa posta
 p92,item,Guardanapos de pano,12 unidades,70,,,,,0,,Mesa posta
