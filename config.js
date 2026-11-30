@@ -12,7 +12,7 @@ window.CASA = {
     data: "2027-02-13T13:00:00-03:00", // [PREENCHER] ex.: "2027-01-23T12:30:00-03:00". Vazio mostra "data em breve".
     formato: "Almoço",
     horario: "a partir das 13h", // [PREENCHER] ex.: "a partir das 12h30"
-    local: "",
+    local: "Local a confirmar",
     endereco: "", // endereço completo (aparece no site)
     mapsQuery: "", // texto pra busca no Google Maps (normalmente o endereço)
     brincadeiras: "Claro que tem! Vai ter brincadeira de chá, com prenda, risada e muita torcida. Só pedimos uma coisa: deixa a vergonha do lado de fora da porta.",
@@ -71,7 +71,7 @@ window.CASA = {
     { titulo: "Na arquibancada", quando: "", foto: "assets/fotos/arquibancada.jpg",
       texto: "Tem coisa que a gente divide sem discutir: o hambúrguer, o sofá e o Galo. Ganhando ou perdendo, a gente grita junto." },
     { titulo: "A primeira casa", quando: "", foto: "assets/fotos/primeira-casa.jpg",
-      texto: "E agora ela existe: nossa primeira casa juntos, nossa de verdade. Só falta encher de gente querida. Ou seja, falta você." }
+      texto: "E agora ela existe: nosso primeiro lar juntos, do jeitinho da gente. Só falta encher de gente querida. Ou seja, falta você." }
   ],
 
   // Usado só no modo demonstração (sem API_URL). Com a planilha, os presentes vêm da aba "Presentes".
