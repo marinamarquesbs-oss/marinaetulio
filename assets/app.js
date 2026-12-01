@@ -329,7 +329,12 @@
     sub.forEach((p, i) => {
       const card = el("article", "gift" + (p.reservado ? " reservado" : ""));
       const ico = el("div", "ico", (p.nome || "?").trim().charAt(0).toUpperCase()); ico.style.background = PASTEIS[i % 5];
-      card.appendChild(ico);
+      if (p.tipo !== "cota" && /^[a-z0-9]+$/i.test(p.id || "")) {
+        const fig = el("div", "gift-foto"); const im = el("img"); im.alt = p.nome || ""; im.loading = "lazy";
+        im.src = "assets/presentes/" + p.id + ".jpg?v=" + (C.fotosPresentesV || 1);
+        im.addEventListener("error", () => { fig.replaceWith(ico); });
+        fig.appendChild(im); card.appendChild(fig);
+      } else card.appendChild(ico);
       if (p.reservado) card.appendChild(el("span", "selo", "Reservado"));
       card.appendChild(el("h3", "", p.nome));
       if (p.descricao) card.appendChild(el("p", "", p.descricao));

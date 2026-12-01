@@ -516,3 +516,17 @@ body.trancada .volta-planta{display:none!important}
 .rodape .mini{float:none;margin:0 auto 22px;display:block}
 .rodape .mini{display:inline-block;margin:0 10px 22px;vertical-align:top}
 .rodape .mono-foot{display:block}
+
+/* foto do produto nos presentes */
+.gift .gift-foto{aspect-ratio:1/1;background:#fff;border-radius:calc(var(--r) - 6px);margin:-6px -6px 10px;overflow:hidden;display:grid;place-items:center}
+.gift .gift-foto img{width:88%;height:88%;object-fit:contain;display:block}
+.gift.reservado .gift-foto img{filter:grayscale(.6)}
+.cat-itens .gift .gift-foto{margin:-4px -4px 8px}
+@media (max-width:600px){
+  .cat-itens .gift{display:block}
+  .cat-itens .gift::after{content:"";display:block;clear:both}
+  .cat-itens .gift .gift-foto{float:left;width:92px;margin:0 14px 6px 0}
+  .cat-itens .gift h3,.cat-itens .gift p{margin-bottom:4px}
+  .cat-itens .gift .preco{padding-top:6px}
+  .cat-itens .gift .acoes{clear:both;padding-top:4px}
+}
