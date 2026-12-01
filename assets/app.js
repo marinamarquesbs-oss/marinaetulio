@@ -781,7 +781,7 @@
 
   function initMinis() {
     (C.minis || []).forEach((m, i) => {
-      const h = document.querySelector("#" + m.secao + " .room-head");
+      const h = document.querySelector("#" + m.secao + " .room-head") || document.querySelector("." + m.secao);
       if (!h || !m.foto) return;
       const f = el("figure", "mini " + (i % 2 ? "esq" : "dir"));
       const img = el("img"); img.src = m.foto; img.alt = m.legenda || ""; img.loading = "lazy";

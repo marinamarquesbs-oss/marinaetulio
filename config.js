@@ -67,7 +67,8 @@ window.CASA = {
     { secao: "geladeira", foto: "assets/fotos/mini-tulio-natal.jpg", legenda: "Túlio esperando seu recado" },
     { secao: "terraco", foto: "assets/fotos/mini-tulio-aviao.jpg", legenda: "Túlio embarcando pro futuro" },
     { secao: "conselhos", foto: "assets/fotos/mini-marina-pensativa.jpg", legenda: "Marina pensando num bom conselho" },
-    { secao: "album", foto: "assets/fotos/mini-marina-pose.jpg", legenda: "Marina ensaiando a pose" }
+    { secao: "album", foto: "assets/fotos/mini-marina-pose.jpg", legenda: "Marina ensaiando a pose" },
+    { secao: "rodape", foto: "assets/fotos/mini-marina-sorriso.jpg", legenda: "Te esperamos, viu?" }
   ],
 
   // Nossa história em capítulos. Textos são rascunhos: editem à vontade.

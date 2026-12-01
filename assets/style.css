@@ -513,3 +513,4 @@ body.trancada .volta-planta{display:none!important}
 .mini img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .mini figcaption{font:600 17px/1.1 var(--hand);color:var(--tinta-2,#6b5a50);text-align:center;margin-top:6px}
 @media (max-width:640px){.mini{width:108px;margin:0 0 10px 14px}.mini figcaption{font-size:14px}}
+.rodape .mini{float:none;margin:0 auto 22px;display:block}
