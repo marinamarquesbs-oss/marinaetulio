@@ -1,0 +1,38 @@
+name: Fotos dos presentes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [assets/presentes/fontes.txt]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp >/dev/null
+      - name: Baixar e padronizar
+        run: |
+          cd assets/presentes
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          falhas=""
+          while read -r id url; do
+            [ -z "$id" ] && continue
+            [ -f "$id.jpg" ] && continue
+            if curl -sSfL -A "$UA" -H "Accept: image/avif,image/webp,image/*,*/*" --max-time 40 -o "/tmp/$id.src" "$url"; then
+              if file "/tmp/$id.src" | grep -qi "web/p\|webp"; then dwebp -quiet "/tmp/$id.src" -o "/tmp/$id.png" && mv "/tmp/$id.png" "/tmp/$id.src"; fi
+              convert "/tmp/$id.src[0]" -background white -alpha remove -alpha off -fuzz 6% -trim +repage \
+                -resize 400x400 -gravity center -extent 440x440 -strip -quality 82 "$id.jpg" || falhas="$falhas $id"
+            else
+              falhas="$falhas $id"
+            fi
+          done < fontes.txt
+          echo "Falharam:$falhas"
+          echo "$falhas" > falhas.txt
+      - name: Salvar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/presentes
+          git diff --cached --quiet || (git commit -m "Fotos dos presentes" && git push)
