@@ -60,9 +60,13 @@ window.CASA = {
 
   // Fotinhos de criança espalhadas pelo site (secao = id da seção).
   minis: [
+    { secao: "sala", foto: "assets/fotos/mini-marina-boias.jpg", legenda: "Marina mergulhando na nossa história" },
     { secao: "jantar", foto: "assets/fotos/mini-marina-sorvete.jpg", legenda: "Marina já de olho na sobremesa" },
     { secao: "cozinha", foto: "assets/fotos/mini-tulio-oculos.jpg", legenda: "Túlio vendo quem ainda não deu presente" },
     { secao: "quarto", foto: "assets/fotos/mini-tulio-gorro.jpg", legenda: "Túlio quando você confirma" },
+    { secao: "geladeira", foto: "assets/fotos/mini-tulio-natal.jpg", legenda: "Túlio esperando seu recado" },
+    { secao: "terraco", foto: "assets/fotos/mini-tulio-aviao.jpg", legenda: "Túlio embarcando pro futuro" },
+    { secao: "conselhos", foto: "assets/fotos/mini-marina-pensativa.jpg", legenda: "Marina pensando num bom conselho" },
     { secao: "album", foto: "assets/fotos/mini-marina-pose.jpg", legenda: "Marina ensaiando a pose" }
   ],
 
