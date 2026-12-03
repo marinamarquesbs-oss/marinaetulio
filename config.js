@@ -52,7 +52,7 @@ window.CASA = {
     280: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-WqVSR8aWmE-280,00",
     300: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-uWRrQAe8n6-300,00",
     350: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-YrbUkk8dfI-350,00",
-    400: "",
+    400: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-Vpa3AHVsgx-400,00",
     500: "",
   } },     // [PREENCHER]
 
