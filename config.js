@@ -42,7 +42,7 @@ window.CASA = {
     120: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-BjIZQgJfZ6-120,00",
     130: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-dIXDEvE3ZL-130,00",
     140: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-8bShWsM6Uc-140,00",
-    150: "",
+    150: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-xHrwsB3ir7-150,00",
     160: "",
     180: "",
     200: "",
