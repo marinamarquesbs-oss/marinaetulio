@@ -87,7 +87,7 @@ window.CASA = {
       texto: "Ladeiras, igrejas barrocas e perna doendo. Descobrimos que somos ótimos de viagem e péssimos de subida." },
     { titulo: "Na arquibancada", quando: "", foto: "assets/fotos/arquibancada.jpg", pos: "50% 18%",
       texto: "Tem coisa que a gente divide sem discutir: o hambúrguer, o sofá e o Galo. Ganhando ou perdendo, a gente grita junto." },
-    { titulo: "A primeira casa", quando: "", foto: "",
+    { titulo: "A primeira casa", quando: "", foto: "assets/fotos/ape-novo.jpg", pos: "60% 42%",
       texto: "E agora ela existe: nosso primeiro lar juntos, do jeitinho da gente. Só falta encher de gente querida. Ou seja, falta você." }
   ],
 
