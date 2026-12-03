@@ -80,3 +80,4 @@ p93 https://images.tcdn.com.br/img/img_prod/1204133/toalha_de_mesa_jacquard_3_50
 p94 https://http2.mlstatic.com/D_NQ_NP_698874-MLB90197751157_082025-O.webp
 p95 https://images.samsung.com/is/image/samsung/p6pim/us/hw-b630f-za/gallery/us-b-series-soundbar-hw-b630f-hw-b630f-za-551239372?$product-details-jpg$
 p96 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
+p97 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
