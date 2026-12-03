@@ -53,7 +53,7 @@ window.CASA = {
     300: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-uWRrQAe8n6-300,00",
     350: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-YrbUkk8dfI-350,00",
     400: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-Vpa3AHVsgx-400,00",
-    500: "",
+    500: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-UaoVdltZUq-500,00",
   } },     // [PREENCHER]
 
   musica: "assets/musica.mp3", // a música de entrada (Jorge Ben Jor). Enquanto o arquivo não existir, toca a caixinha de música.
