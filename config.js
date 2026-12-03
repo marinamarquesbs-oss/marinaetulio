@@ -16,7 +16,7 @@ window.CASA = {
     endereco: "", // endereço completo (aparece no site)
     mapsQuery: "", // texto pra busca no Google Maps (normalmente o endereço)
     brincadeiras: "Claro que tem! Vai ter brincadeira de chá, com prenda, risada e muita torcida. Só pedimos uma coisa: deixa a vergonha do lado de fora da porta.",
-    prazoConfirmacao: "2027-02-03" // [PREENCHER] ex.: "2027-01-10". Depois dessa data o formulário fecha.
+    prazoConfirmacao: "2027-01-30" // [PREENCHER] ex.: "2027-01-10". Depois dessa data o formulário fecha.
   },
 
   whatsapp: "5531988385571", // número do casal com DDI, só dígitos. Ex.: "5531999999999"
