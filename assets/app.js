@@ -375,18 +375,21 @@
       const i1 = el("input"); i1.id = "res-nome"; i1.required = true; i1.maxLength = 80; i1.value = ls.get("nome", "");
       const l2 = el("label", "", "Telefone (opcional)"); l2.htmlFor = "res-tel";
       const i2 = el("input"); i2.id = "res-tel"; i2.inputMode = "tel"; i2.maxLength = 20; i2.value = ls.get("tel", "");
+      const l3 = el("label", "", "E-mail (opcional)"); l3.htmlFor = "res-email";
+      const i3 = el("input"); i3.id = "res-email"; i3.type = "email"; i3.inputMode = "email"; i3.maxLength = 120; i3.value = ls.get("email", "");
+      const n3 = el("p", "ob-nota", "Se quiser, a gente te manda um lembrete com o Pix por e-mail.");
       const msg = el("p", "form-msg"); msg.setAttribute("role", "status");
       const ac = el("div", "acoes");
       const cancel = el("button", "btn ghost", "Cancelar"); cancel.type = "button"; cancel.addEventListener("click", fechar);
       const ok = el("button", "btn", "Reservar"); ok.type = "submit";
-      ac.append(cancel, ok); f.append(l1, i1, l2, i2, msg, ac); d.appendChild(f);
+      ac.append(cancel, ok); f.append(l1, i1, l2, i2, l3, i3, n3, msg, ac); d.appendChild(f);
       f.addEventListener("submit", async ev => {
         ev.preventDefault();
         if (!i1.value.trim()) { msg.textContent = "Escreva seu nome pra gente saber quem agradecer."; return; }
         ok.disabled = true; ok.textContent = "Reservando…";
         try {
-          await api.post({ action: "reservar", id: p.id, nome: i1.value.trim(), telefone: i2.value.trim() });
-          ls.set("nome", i1.value.trim()); if (i2.value.trim()) ls.set("tel", i2.value.trim());
+          await api.post({ action: "reservar", id: p.id, nome: i1.value.trim(), telefone: i2.value.trim(), email: i3.value.trim() });
+          ls.set("nome", i1.value.trim()); if (i2.value.trim()) ls.set("tel", i2.value.trim()); if (i3.value.trim()) ls.set("email", i3.value.trim());
           p.reservado = true; renderPresentes(); fechar();
           posReserva(p, i1.value.trim());
         } catch (e) { msg.textContent = e.message || "Não deu certo agora. Tente de novo em instantes."; ok.disabled = false; ok.textContent = "Reservar"; await carregar(); }

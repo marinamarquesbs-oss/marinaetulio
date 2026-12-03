@@ -189,6 +189,22 @@ function render(){
     let editId="";
     const s=el("button","b","Salvar");s.type="submit";row.appendChild(s);f.appendChild(row);
     f.addEventListener("submit",async e=>{e.preventDefault();if(!fields.nome.value.trim())return;s.disabled=true;try{await call("presente",{presente:{id:editId,tipo:ts.value,nome:fields.nome.value,descricao:fields.descricao.value,valor:fields.valor.value,link:fields.link.value,linkCartao:fields.linkCartao.value,categoria:fields.categoria.value}});await recarregar()}catch(err){alertMsg(err.message)}s.disabled=false});
+    const res=dados.presentes.filter(p=>p.reservado_por&&p.tipo!=="cota");
+    const dias=d=>d?Math.floor((Date.now()-new Date(d))/864e5):0;
+    const pagoSim=p=>/^(sim|s|x|ok|pago|true)$/i.test(String(p.pago||"").trim());
+    const pend=res.filter(p=>!pagoSim(p)&&dias(p.reservado_em)>=3);
+    const cr=el("div","card");cr.appendChild(el("h3","","Reservas ("+res.length+")"));
+    cr.appendChild(el("p","muted",pend.length?pend.length+" reserva(s) sem pagamento marcado há 3 dias ou mais, em amarelo. Toque em \"Lembrar\" pra mandar uma mensagem gentil no WhatsApp da pessoa.":"Quando alguém pagar, toque em \"Marcar pago\". Reservas sem pagamento há 3 dias ou mais ficam em amarelo."));
+    const tr=tabela(["Presente","Quem","Reservado","Pago?",""],res.map(p=>{
+      const acts=el("div","row"),pg=pagoSim(p);
+      if(p.telefone&&!pg)acts.appendChild(a("Lembrar",zap(p.telefone,"Oi, "+String(p.reservado_por).split(" ")[0]+"! Tudo bem? Passando só pra lembrar com carinho do presente que você reservou pra nossa casa nova: "+p.nome+(p.valor?" ("+Number(p.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+")":"")+". Se já mandou, desconsidera e muito obrigado! O Pix e o cartão estão aqui: "+site()+"/#presentes 💛 "+nomeCasal())));
+      acts.appendChild(btn(pg?"Desmarcar":"Marcar pago","g",async()=>{try{await call("marcarPago",{id:p.id,pago:!pg});await recarregar()}catch(e){alertMsg(/desconhecida/i.test(e.message)?"Pra esse botão funcionar, falta atualizar o Apps Script. Por enquanto, escreva \"sim\" na coluna \"pago\" da planilha (aba Presentes).":e.message)}}));
+      acts.appendChild(btn("Liberar","r",async()=>{if(confirm("Liberar "+p.nome+" pra outra pessoa?")){await call("liberarPresente",{id:p.id});await recarregar()}}));
+      const d=dias(p.reservado_em);
+      return [p.nome,p.reservado_por+(p.telefone?" · "+p.telefone:"")+(p.email?" · "+p.email:"")+(p.lembrete_em?" (lembrete por e-mail enviado)":""),p.reservado_em?(d===0?"hoje":d===1?"ontem":"há "+d+" dias"):"",pill(pg?"sim":"pend"),acts]}));
+    res.forEach((p,i)=>{if(!pagoSim(p)&&dias(p.reservado_em)>=3)tr.querySelectorAll("tr")[i+1].className="conferir"});
+    tr.querySelectorAll("td span.pill").forEach(x=>{if(x.classList.contains("sim"))x.textContent="pago";else x.textContent="aguardando"});
+    cr.appendChild(tr);v.appendChild(cr);
     v.appendChild(f);
     const c=el("div","card");
     c.appendChild(tabela(["Presente","Tipo","Valor","Reservado por",""],dados.presentes.map(p=>{

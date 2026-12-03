@@ -18,7 +18,7 @@
 const ABAS = {
   Convidados: ["codigo", "nome", "telefone", "max_acompanhantes", "status", "respondido_em", "lembrete_enviado"],
   Confirmacoes: ["data", "codigo", "nome", "telefone", "vai", "acompanhantes", "total_pessoas"],
-  Presentes: ["id", "tipo", "nome", "descricao", "valor", "link", "reservado_por", "telefone", "reservado_em", "cliques_pix", "link_cartao", "categoria"],
+  Presentes: ["id", "tipo", "nome", "descricao", "valor", "link", "reservado_por", "telefone", "reservado_em", "cliques_pix", "link_cartao", "categoria", "pago", "email", "lembrete_em", "aviso_casal_em"],
   Recados: ["id", "data", "nome", "texto", "cor", "imagem", "status", "coracoes"],
   Capsula: ["id", "data", "nome", "texto"],
   Conselhos: ["id", "data", "nome", "tema", "texto", "status"]
@@ -154,7 +154,9 @@ function reservar_(b) {
   setCampo_("Presentes", p._linha, "reservado_por", nome);
   setCampo_("Presentes", p._linha, "telefone", "'" + limpa_(b.telefone, 20));
   setCampo_("Presentes", p._linha, "reservado_em", new Date());
-  avisar_("🎁 " + nome + " reservou: " + p.nome, "Telefone: " + limpa_(b.telefone, 20));
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || "").trim()) ? limpa_(b.email, 120) : "";
+  if (p.tipo !== "cota") { setCampo_("Presentes", p._linha, "email", email); setCampo_("Presentes", p._linha, "pago", ""); setCampo_("Presentes", p._linha, "lembrete_em", ""); setCampo_("Presentes", p._linha, "aviso_casal_em", ""); }
+  avisar_("🎁 " + nome + " reservou: " + p.nome, "Telefone: " + limpa_(b.telefone, 20) + (email ? "\nE-mail: " + email : ""));
   return { ok: true };
 }
 function cotaAberta_(b) {
@@ -261,7 +263,12 @@ function admin_(b) {
     }
     case "liberarPresente": {
       const ex = linhas_("Presentes").find(x => String(x.id) === String(b.id));
-      if (ex) ["reservado_por", "telefone", "reservado_em"].forEach(c => setCampo_("Presentes", ex._linha, c, ""));
+      if (ex) ["reservado_por", "telefone", "reservado_em", "pago", "email", "lembrete_em", "aviso_casal_em"].forEach(c => setCampo_("Presentes", ex._linha, c, ""));
+      return { ok: true };
+    }
+    case "marcarPago": {
+      const ex = linhas_("Presentes").find(x => String(x.id) === String(b.id));
+      if (ex) setCampo_("Presentes", ex._linha, "pago", b.pago ? "sim" : "");
       return { ok: true };
     }
   }
@@ -289,6 +296,39 @@ function resumoDiario() {
   }
   if (!pend && !extra) return;
   avisar_("🏠 Resumo do chá de casa nova", resumo_() + extra + "\n\nPainel: " + site + "/admin.html");
+}
+/* ---------------- lembrete de pagamento dos presentes (automático, por e-mail) ----------------
+ * Roda todo dia. Reserva sem "pago" marcado:
+ *  - com 3 dias: manda 1 e-mail gentil pra pessoa (se ela deixou e-mail), com o link do Pix/cartão;
+ *  - com 7 dias: avisa vocês uma vez, pra decidir se liberam o presente.
+ */
+const PAGO_SIM_ = /^(sim|s|x|ok|pago|true)$/i;
+function lembretesPagamento() {
+  const site = (props_().getProperty("SITE_URL") || "").replace(/\/$/, "");
+  const agora = new Date(), atrasados = [];
+  linhas_("Presentes").forEach(p => {
+    if (p.tipo === "cota" || !p.reservado_por || !p.reservado_em || PAGO_SIM_.test(String(p.pago || "").trim())) return;
+    const dias = Math.floor((agora - new Date(p.reservado_em)) / 864e5);
+    if (dias >= 3 && p.email && !p.lembrete_em) {
+      try {
+        const primeiro = String(p.reservado_por).split(" ")[0];
+        MailApp.sendEmail({
+          to: String(p.email),
+          name: "Marina e Marco Túlio",
+          subject: "Seu presente pra nossa casa nova 💛",
+          body: "Oi, " + primeiro + "!\n\nPassando só pra lembrar, com carinho, do presente que você reservou pra nossa casa nova: " + p.nome + (Number(p.valor) ? " (R$ " + Number(p.valor).toFixed(2).replace(".", ",") + ")" : "") + ".\n\nSe já mandou, pode desconsiderar este e-mail, e muito obrigado! Se ainda não, o Pix e o cartão estão aqui: " + site + "/#presentes\n\nUm abraço,\nMarina e Marco Túlio"
+        });
+        setCampo_("Presentes", p._linha, "lembrete_em", agora);
+      } catch (e) { console.warn(e); }
+    }
+    if (dias >= 7 && !p.aviso_casal_em) { atrasados.push("• " + p.nome + ": " + p.reservado_por + (p.telefone ? " (" + String(p.telefone).replace(/^'/, "") + ")" : "") + ", reservado há " + dias + " dias"); setCampo_("Presentes", p._linha, "aviso_casal_em", agora); }
+  });
+  if (atrasados.length) avisar_("🎁 Presentes reservados sem pagamento há uma semana", atrasados.join("\n") + "\n\nSe já receberam, marquem \"pago\" no painel. Se não, dá pra mandar um lembrete no WhatsApp ou liberar o presente: " + site + "/admin.html");
+}
+function ativarLembretesPagamento() {
+  ScriptApp.getProjectTriggers().forEach(t => t.getHandlerFunction() === "lembretesPagamento" && ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("lembretesPagamento").timeBased().everyDays(1).atHour(10).create();
+  MailApp.getRemainingDailyQuota();
 }
 function configurar() {
   Object.keys(ABAS).forEach(aba_);

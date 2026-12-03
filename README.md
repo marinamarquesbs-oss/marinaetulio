@@ -23,6 +23,7 @@ Site estático (GitHub Pages, grátis) + Planilha Google como "banco" (Apps Scri
 - Presentes: reservou, some pra ninguém repetir; vocês recebem aviso com nome e telefone.
 - Recados: chegam como "pendente", vocês recebem e-mail e aprovam no painel. Fotos vão pra uma pasta no seu Drive.
 - Resumo diário por e-mail quando há recados esperando, e aviso 7 e 2 dias antes da festa pra mandar os lembretes.
+- Pagamento dos presentes: quem reserva pode deixar e-mail. Sem "pago" marcado no painel, com 3 dias a pessoa recebe 1 e-mail gentil com o Pix; com 7 dias vocês recebem um aviso pra decidir se liberam. Ative uma vez rodando a função **ativarLembretesPagamento**.
 - Lembretes e agradecimentos pelo WhatsApp: o painel abre cada conversa com a mensagem pronta. Envio 100% automático pros convidados exige API paga de WhatsApp.
 
 ## Depois da festa
