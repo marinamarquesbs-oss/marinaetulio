@@ -288,8 +288,9 @@
   /* ---------------- cartão de crédito ----------------
      Usa o link de pagamento do próprio presente (linkCartao) ou o link geral de valor aberto (CASA.cartao.link). */
   function botaoCartao(p, valor) {
-    const link = (p && p.linkCartao) || (C.cartao && C.cartao.link) || "";
-    const aberto = !(p && p.linkCartao);
+    const porValor = (valor && C.cartao && C.cartao.links && C.cartao.links[Math.round(Number(valor))]) || "";
+    const link = (p && p.linkCartao) || porValor || (C.cartao && C.cartao.link) || "";
+    const aberto = !(p && p.linkCartao) && !porValor;
     const txt = "Pagar no cartão" + (valor ? " (" + brl(valor) + ")" : "");
     if (/^https:\/\//.test(link)) {
       const a = el("a", "btn ghost", txt); a.href = link; a.target = "_blank"; a.rel = "noopener";

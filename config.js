@@ -29,7 +29,31 @@ window.CASA = {
 
   // Cartão de crédito: link de pagamento com valor aberto (ex.: Mercado Pago "Link de pagamento" ou InfinitePay).
   // Cada presente também pode ter o seu próprio link com valor fixo (coluna link_cartao na planilha).
-  cartao: { link: "" },     // [PREENCHER]
+  // Links da InfinitePay por valor (cada presente abre o link do seu preço).
+  cartao: { link: "", links: {
+    30: "",
+    50: "",
+    60: "",
+    70: "",
+    80: "",
+    90: "",
+    100: "",
+    110: "",
+    120: "",
+    130: "",
+    140: "",
+    150: "",
+    160: "",
+    180: "",
+    200: "",
+    220: "",
+    250: "",
+    280: "",
+    300: "",
+    350: "",
+    400: "",
+    500: "",
+  } },     // [PREENCHER]
 
   musica: "assets/musica.mp3", // a música de entrada (Jorge Ben Jor). Enquanto o arquivo não existir, toca a caixinha de música.
 
