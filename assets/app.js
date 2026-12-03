@@ -267,7 +267,7 @@
     const code = pixPayload(valor, txid);
     try { new QRCode(qr, { text: code, width: 400, height: 400, correctLevel: QRCode.CorrectLevel.M }); }
     catch (e) { qr.appendChild(el("span", "fechado", "Use o copia e cola")); }
-    info.appendChild(el("p", "", valor ? "Valor: " + brl(valor) + ". Abra o app do banco e escaneie, ou use o Pix copia e cola." : "Escolha o valor no app do banco. Pode escanear ou usar o copia e cola."));
+    info.appendChild(el("p", "", valor ? "Valor: " + brl(valor) + ". Abra o app do banco e escaneie, ou use o Pix copia e cola." : (C.valorLivreMinimo ? "Você escolhe o valor no app do banco, a partir de " + brl(C.valorLivreMinimo) + ". " : "Escolha o valor no app do banco. ") + "Pode escanear ou usar o copia e cola."));
     const c = el("code", "", code); info.appendChild(c);
     const ac = el("div", "acoes");
     const b1 = el("button", "btn", "Copiar Pix copia e cola"); b1.type = "button";
@@ -306,7 +306,7 @@
   function renderPresentes() {
     const box = $("#presentes"), pixBox = $("#pixBox");
     box.textContent = "";
-    if (filtro === "pix") { box.hidden = true; pixBox.hidden = false; renderPix(pixBox, null, "Pix ou cartão, valor livre", "CASANOVA"); const ac = pixBox.querySelector(".acoes"); if (ac) ac.appendChild(botaoCartao(null, null)); return; }
+    if (filtro === "pix") { box.hidden = true; pixBox.hidden = false; renderPix(pixBox, null, C.valorLivreMinimo ? "Pix ou cartão, a partir de " + brl(C.valorLivreMinimo) : "Pix ou cartão, valor livre", "CASANOVA"); const ac = pixBox.querySelector(".acoes"); if (ac) { const bc = botaoCartao(null, null); if (C.valorLivreMinimo && bc.tagName === "A") bc.addEventListener("click", () => toast("No cartão, o valor também é a partir de " + brl(C.valorLivreMinimo) + ".")); ac.appendChild(bc); } return; }
     box.hidden = false; pixBox.hidden = true;
     let lista = presentes.filter(p => (p.tipo || "item") === filtro);
     if (!lista.length) { box.appendChild(el("p", "mural-vazio", "Em breve!")); return; }

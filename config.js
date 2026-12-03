@@ -61,6 +61,7 @@ window.CASA = {
 
   // Fotinhos de criança espalhadas pelo site (secao = id da seção).
   fotosPresentesV: 1,
+  valorLivreMinimo: 250,   // presente em valor livre (aba "Pix ou cartão"): a partir de quanto
   minis: [
     { secao: "sala", foto: "assets/fotos/mini-marina-boias.jpg", legenda: "Marina mergulhando na nossa história" },
     { secao: "jantar", foto: "assets/fotos/mini-marina-sorvete.jpg", legenda: "Marina já de olho na sobremesa" },
