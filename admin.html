@@ -39,6 +39,10 @@ input,select,textarea{width:100%;font:inherit;border:1px solid var(--linha);bord
 .msg{color:var(--ameixa);font-weight:600;min-height:1.4em}
 .login{max-width:360px;margin:12vh auto}
 .muted{color:var(--tinta-2);font-size:13px}
+.alerta{font-size:12px;font-weight:700;color:#8a5a00;background:#fff3c4;border-radius:6px;padding:2px 8px;margin:2px 0;display:inline-block}
+tr.conferir td{background:#fffbea}
+tr.velha td{color:#999;text-decoration:line-through}
+tr.velha td .alerta{text-decoration:none}
 </style>
 </head>
 <body>
@@ -100,6 +104,34 @@ function alertMsg(m){$("#resumo").textContent=m}
 function pill(s){const p=el("span","pill "+(s==="sim"?"sim":s==="nao"||s==="não"?"nao":"pend"),s==="sim"?"vai":s==="nao"||s==="não"?"não vai":"sem resposta");return p}
 const fmt=d=>d?new Date(d).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
 
+
+/* Cruza confirmações com a lista de convidados (o link agora é o mesmo pra todos). */
+const semAc=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const IGN=new Set(["tj","miga","amiga","amigo","primo","prima","novo","novoo","sogro","sogra","sogrinha","cunhado","cunhada","tia","tio","vo","da","do","de","dos","das","e","pai","mae","esposo","esposa","namorado","namorada","filho","filha","crianca","bh","mami","padrinho","madrinha"]);
+const toks=x=>semAc(x).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>=3&&!IGN.has(w));
+const fone8=x=>String(x||"").replace(/\D/g,"").slice(-8);
+function cruzar(){
+  const gs=dados.convidados.map(g=>({g,t:new Set([...toks(g.nome),...toks(g.pessoas)]),f:fone8(g.telefone),max:Number(g.max_acompanhantes)||0}));
+  const lista=dados.confirmacoes.map((r,i)=>({r,i,ac:String(r.acompanhantes||"").split(",").map(x=>x.trim()).filter(Boolean)}));
+  const porFone={},porPessoa={},resp=new Map();
+  for(let k=lista.length-1;k>=0;k--){
+    const c=lista[k];c.alertas=[];
+    const f=fone8(c.r.telefone);
+    if(f&&porFone[f]){c.velha=true;c.alertas.push("Mandou de novo depois. Vale a mais nova.")} else if(f) porFone[f]=c;
+    let m=gs.find(x=>f&&x.f===f)||gs.find(x=>toks(c.r.nome).some(t=>x.t.has(t)));
+    c.conv=m?m.g:null;
+    if(!c.velha){
+      if(!m) c.alertas.push("Não achei na sua lista");
+      else{ if(!resp.has(m.g.codigo)) resp.set(m.g.codigo,c);
+        if(c.r.vai==="sim"&&c.ac.length>m.max) c.alertas.push("Trouxe "+c.ac.length+" acompanhante(s), o previsto era "+m.max); }
+      [c.r.nome,...c.ac].forEach(n=>{const key=semAc(n);if(!key)return;
+        if(porPessoa[key]&&porPessoa[key]!==c){c.alertas.push(n+" já aparece na confirmação de "+porPessoa[key].r.nome)} else porPessoa[key]=c;});
+    }
+  }
+  const validas=lista.filter(c=>!c.velha);
+  const pessoas=validas.filter(c=>c.r.vai==="sim").reduce((s,c)=>s+1+c.ac.length,0);
+  return {lista,validas,resp,pessoas};
+}
 function render(){
   const v=$("#view"); v.textContent="";
   if(aba==="convidados"){
@@ -110,19 +142,27 @@ function render(){
     const s=el("button","b","Adicionar");s.type="submit";row.appendChild(s);f.appendChild(row);
     f.addEventListener("submit",async e=>{e.preventDefault();if(!n.value.trim())return;s.disabled=true;try{await call("convidado",{nome:n.value,telefone:t.value,max:m.value});await recarregar()}catch(err){alertMsg(err.message)}s.disabled=false});
     v.appendChild(f);
-    const c=el("div","card");c.appendChild(el("p","muted","Cada convidado tem um link pessoal. Toque em \"Convidar\" pra abrir o WhatsApp com a mensagem pronta."));
-    c.appendChild(tabela(["Nome","Acomp.","Status","Link",""],dados.convidados.map(g=>{
+    const c=el("div","card");c.appendChild(el("p","muted","O link é o mesmo pra todo mundo. Toque em \"Convidar\" pra abrir o WhatsApp com a mensagem pronta. O status muda sozinho quando a pessoa confirma."));
+    const XR=cruzar().resp;
+    c.appendChild(tabela(["Nome","Vem junto","Status",""],dados.convidados.map(g=>{
       const acts=el("div","row");
-      acts.append(a("Convidar",zap(g.telefone,"Oi, "+String(g.nome).split(" ")[0]+"! "+nomeCasal()+" vão fazer o chá de casa nova e você é muito bem-vindo(a). Todos os detalhes e a confirmação estão aqui: "+link(g.codigo))),
-        btn("Copiar link","g",async()=>{try{await navigator.clipboard.writeText(link(g.codigo));alertMsg("Link copiado.")}catch(e){prompt("Copie:",link(g.codigo))}}),
+      if(g.telefone)acts.append(a("Convidar",zap(g.telefone,"Oi, "+String(g.nome).split(" ")[0]+"! "+nomeCasal()+" vão fazer o chá de casa nova e você é muito bem-vindo(a). Todos os detalhes e a confirmação estão aqui: "+site()+"/")));
+      acts.append(btn("Copiar link","g",async()=>{try{await navigator.clipboard.writeText(site()+"/");alertMsg("Link copiado.")}catch(e){prompt("Copie:",site()+"/")}}),
         btn("Apagar","r",async()=>{if(confirm("Apagar "+g.nome+"?")){await call("apagarConvidado",{codigo:g.codigo});await recarregar()}}));
-      return [g.nome,g.max_acompanhantes,pill(g.status),el("code","",g.codigo),acts]})));
+      const rr=XR.get(g.codigo);return [g.nome,g.pessoas||"",pill(rr?(rr.r.vai==="sim"?"sim":"nao"):g.status),acts]})));
     v.appendChild(c);
   }
   if(aba==="confirmacoes"){
-    const c=el("div","card");c.appendChild(el("p","muted","Todas as respostas, da mais nova pra mais antiga. Também estão na planilha, aba Confirmacoes."));
-    c.appendChild(tabela(["Quando","Nome","Telefone","Vai?","Acompanhantes","Pessoas"],dados.confirmacoes.slice().reverse().map(r=>[fmt(r.data),r.nome,r.telefone,pill(r.vai==="sim"?"sim":"nao"),r.acompanhantes,r.total_pessoas])));
-    v.appendChild(c);
+    const X=cruzar(), alertas=X.lista.filter(c=>c.alertas.length&&!c.velha).length;
+    const top=el("div","card");top.appendChild(el("h3","",X.pessoas+" pessoas confirmadas"));
+    top.appendChild(el("p","muted",X.resp.size+" de "+dados.convidados.length+" convites da lista já responderam. "+(alertas?alertas+" confirmação(ões) pra conferir, marcadas em amarelo.":"Nenhuma divergência por enquanto.")));
+    v.appendChild(top);
+    const c=el("div","card");c.appendChild(el("p","muted","Da mais nova pra mais antiga. Se a mesma pessoa mandou duas vezes, vale a mais nova (a antiga fica riscada)."));
+    const t=tabela(["Quando","Nome","Da sua lista","Vai?","Acompanhantes","Pessoas","Conferir"],X.lista.slice().reverse().map(x=>{
+      const al=el("div");x.alertas.forEach(m=>al.appendChild(el("div","alerta",m)));
+      return [fmt(x.r.data),x.r.nome+(x.r.telefone?" · "+x.r.telefone:""),x.conv?x.conv.nome:"—",pill(x.r.vai==="sim"?"sim":"nao"),x.r.acompanhantes,x.velha?0:x.r.total_pessoas,al]}));
+    X.lista.slice().reverse().forEach((x,i)=>{const tr=t.querySelectorAll("tr")[i+1];if(x.velha)tr.className="velha";else if(x.alertas.length)tr.className="conferir"});
+    c.appendChild(t);v.appendChild(c);
   }
   if(aba==="recados"){
     const c=el("div","card");
@@ -184,14 +224,14 @@ function render(){
   if(aba==="lembretes"){
     const conf={};dados.confirmacoes.forEach(r=>{conf[String(r.telefone).replace(/\D/g,"")||r.nome]=r});
     const vao=Object.values(conf).filter(r=>r.vai==="sim");
-    const semResp=dados.convidados.filter(g=>!g.status);
+    const XR2=cruzar().resp;const semResp=dados.convidados.filter(g=>!g.status&&!XR2.has(g.codigo)&&g.telefone);
     const ev=C.evento||{};
     const quando=ev.data?new Date(ev.data).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}):"(data)";
     const c1=el("div","card");c1.appendChild(el("h3","","Lembrete pra quem confirmou ("+vao.length+")"));
     c1.appendChild(el("p","muted","Toque em cada um: o WhatsApp abre com a mensagem pronta, é só enviar."));
     c1.appendChild(tabela(["Nome","Telefone",""],vao.map(r=>[r.nome,r.telefone,a("Enviar lembrete",zap(r.telefone,"Oi, "+String(r.nome).split(" ")[0]+"! Passando pra lembrar do nosso chá de casa nova: "+quando+(ev.horario?", "+ev.horario:"")+". Endereço e mapa: "+site()+"/#jantar . Te esperamos! "+nomeCasal()))])));
     const c2=el("div","card");c2.appendChild(el("h3","","Ainda não responderam ("+semResp.length+")"));
-    c2.appendChild(tabela(["Nome","Telefone",""],semResp.map(g=>[g.nome,g.telefone,a("Cutucar",zap(g.telefone,"Oi, "+String(g.nome).split(" ")[0]+"! Você vem no nosso chá de casa nova? Confirma pra gente por aqui: "+link(g.codigo)))])));
+    c2.appendChild(tabela(["Nome","Telefone",""],semResp.map(g=>[g.nome,g.telefone,a("Cutucar",zap(g.telefone,"Oi, "+String(g.nome).split(" ")[0]+"! Você vem no nosso chá de casa nova? Confirma pra gente por aqui: "+site()+"/"))])));
     const c3=el("div","card");c3.appendChild(el("h3","","Agradecimentos"));
     c3.appendChild(el("p","muted","Pra quem deu presente."));
     c3.appendChild(tabela(["Nome","Presente",""],dados.presentes.filter(p=>p.reservado_por).map(p=>[p.reservado_por,p.nome,p.telefone?a("Agradecer",zap(p.telefone,"Oi, "+String(p.reservado_por).split(" ")[0]+"! Muito obrigado pelo presente ("+p.nome+"). Vai deixar nossa casa ainda mais nossa! "+nomeCasal())):el("span","muted","sem telefone")])));
