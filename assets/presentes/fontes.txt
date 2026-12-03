@@ -82,4 +82,4 @@ p96 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-E
 p97 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
 p98 https://http2.mlstatic.com/D_NQ_NP_681920-MLB93919056044_102025-O.webp
 p99 https://m.media-amazon.com/images/I/61-T5s0PZiL.jpg
-p64 https://http2.mlstatic.com/D_NQ_NP_664665-MLA116771228371_082026-O.webp
+p64 https://http2.mlstatic.com/D_NQ_NP_717236-MLB113633497729_062026-O.webp
