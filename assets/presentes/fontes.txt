@@ -62,7 +62,6 @@ p60 https://static.decorepronto.com.br/public/decorepronto/imagens/produtos/espe
 p61 https://m.media-amazon.com/images/I/715q3qvxBYL._AC_UF894,1000_QL80_.jpg
 p62 https://cdn.awsli.com.br/618/618763/produto/392529225/1096835-3603wh06rz.jpg
 p63 https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw0e61c45b/LS_JBL_FLIP_ESSENTIAL_3SE_3_4_RIGHT_0014_x2.png?sw=535&sh=535
-p64 https://m.media-amazon.com/images/I/51PFhzQBo+L._AC_UF894,1000_QL80_.jpg
 p65 https://imagensra.tokstok.com.br/catalog-images/b519462ee655e04ece260d1e305cf7ab-Tabua-De-Passar-Roupas-Dobravel-Branco-Regler.jpg
 p66 https://http2.mlstatic.com/D_NQ_NP_985229-MLB111009783399_042026-O-mop-giratorio-com-balde-quadrado-compacto-cinza-e-branco.webp
 p67 https://www.ou.com.br/cdn/shop/files/kit-vassoura-rodo-e-pa-ou-linha-flow-7299054.png?crop=center&height=600&v=1757451919&width=600
@@ -83,3 +82,4 @@ p96 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-E
 p97 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
 p98 https://http2.mlstatic.com/D_NQ_NP_681920-MLB93919056044_102025-O.webp
 p99 https://m.media-amazon.com/images/I/61-T5s0PZiL.jpg
+p64 https://http2.mlstatic.com/D_NQ_NP_664665-MLA116771228371_082026-O.webp
