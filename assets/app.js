@@ -369,7 +369,7 @@
   }
   function abrirReserva(p) {
     dialogo((d, fechar) => {
-      d.append(el("h3", "", p.nome), el("p", "", "Ao reservar, ele sai da lista pra ninguém repetir. Depois você escolhe: comprar na loja ou mandar o valor por Pix."));
+      d.append(el("h3", "", p.nome), el("p", "", "Ao reservar, ele sai da lista pra ninguém repetir. Depois é só mandar o valor no Pix ou pagar no cartão."));
       const f = el("form");
       const l1 = el("label", "", "Seu nome"); l1.htmlFor = "res-nome";
       const i1 = el("input"); i1.id = "res-nome"; i1.required = true; i1.maxLength = 80; i1.value = ls.get("nome", "");
@@ -407,7 +407,7 @@
         el("p", "ob-assina", (c.nome1 || "") + " & " + (c.nome2 || ""))
       );
       const esc = el("div", "ob-escolha");
-      esc.appendChild(el("p", "ob-pergunta", "Como prefere presentear? Na loja, no Pix ou no cartão (dá pra parcelar)."));
+      esc.appendChild(el("p", "ob-pergunta", "Como prefere presentear? No Pix ou no cartão (dá pra parcelar)."));
       const ac = el("div", "acoes");
       if (p.link && /^https:\/\//.test(p.link)) {
         const a = el("a", "btn", "Comprar na loja"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a);
@@ -418,7 +418,6 @@
       ac.appendChild(bp);
       ac.appendChild(botaoCartao(p, p.valor));
       esc.append(ac, pixArea);
-      if (!p.link) esc.appendChild(el("p", "ob-nota", "Se preferir comprar numa loja, fique à vontade. O importante é o carinho."));
       d.appendChild(esc);
       const fim = el("div", "acoes"); const b = el("button", "btn ghost", "Fechar"); b.type = "button"; b.addEventListener("click", fechar);
       fim.appendChild(b); d.appendChild(fim);
