@@ -33,7 +33,7 @@ window.CASA = {
   cartao: { link: "", links: {
     30: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-AC20SINq8G-30,00",
     50: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-f25x1VG3LW-50,00",
-    60: "",
+    60: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-We6pwV8SQD-60,00",
     70: "",
     80: "",
     90: "",
