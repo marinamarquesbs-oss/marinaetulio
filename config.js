@@ -9,9 +9,9 @@ window.CASA = {
   API_URL: "https://script.google.com/macros/s/AKfycbzyvUYm7kRtX5850kUF_1ECZ1W__mBM6CM6gOfpFQXo5Pk_-KuY590gnqCXlGVRXZmRpQ/exec",
 
   evento: {
-    data: "2027-02-13T13:00:00-03:00", // [PREENCHER] ex.: "2027-01-23T12:30:00-03:00". Vazio mostra "data em breve".
-    formato: "Almoço",
-    horario: "a partir das 13h", // [PREENCHER] ex.: "a partir das 12h30"
+    data: "2027-02-13T00:00:00-03:00", // [PREENCHER] ex.: "2027-01-23T12:30:00-03:00". Vazio mostra "data em breve".
+    formato: "Chá de casa nova",
+    horario: "a confirmar", // [PREENCHER] ex.: "a partir das 12h30"
     local: "Local a confirmar",
     endereco: "", // endereço completo (aparece no site)
     mapsQuery: "", // texto pra busca no Google Maps (normalmente o endereço)
@@ -140,7 +140,7 @@ window.CASA = {
     { id: "p36", tipo: "item", categoria: "Mesa posta", nome: "Jogo americano", descricao: "8 lugares", valor: 100, link: "" },
     { id: "p37", tipo: "item", categoria: "Mesa posta", nome: "Travessas de servir", descricao: "Kit pra receber a família", valor: 150, link: "" },
     { id: "p38", tipo: "item", categoria: "Mesa posta", nome: "Toalha de mesa", descricao: "8 lugares, pro dia a dia", valor: 120, link: "" },
-    { id: "p39", tipo: "item", categoria: "Mesa posta", nome: "Jarra de vidro", descricao: "Pro suco do almoço", valor: 60, link: "" },
+    { id: "p39", tipo: "item", categoria: "Mesa posta", nome: "Jarra de vidro", descricao: "Pro suco de todo dia", valor: 60, link: "" },
     { id: "p40", tipo: "item", categoria: "Mesa posta", nome: "Tábua de frios", descricao: "Pro queijo e vinho com os amigos", valor: 120, link: "" },
     { id: "p41", tipo: "item", categoria: "Quarto", nome: "Jogo de cama queen", descricao: "Percal 200 fios", valor: 280, link: "" },
     { id: "p42", tipo: "item", categoria: "Quarto", nome: "Segundo jogo de cama", descricao: "Pra dia de lavar o outro", valor: 250, link: "" },

@@ -206,7 +206,7 @@
   /* ---------------- evento ---------------- */
   function initEvento() {
     const e = C.evento || {};
-    $("#eventoTitulo").textContent = "O " + (e.formato || "almoço").toLowerCase();
+    $("#eventoTitulo").textContent = "O " + (e.formato || "chá de casa nova").toLowerCase();
     const ficha = $("#ficha");
     const d = e.data ? new Date(e.data) : null;
     const quando = d && !isNaN(d) ? d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
@@ -605,7 +605,7 @@
       $("#albumLead").textContent = "Obrigado por ter vindo. Esse dia já mora na nossa memória (e nesse álbum).";
       C.galeria.forEach((src, i) => { const im = el("img"); im.src = src; im.alt = "Foto do chá " + (i + 1); im.loading = "lazy"; g.appendChild(im); });
     } else {
-      g.className = "tv"; g.appendChild(el("span", "", "Em cartaz depois do almoço: o álbum do dia"));
+      g.className = "tv"; g.appendChild(el("span", "", "Em cartaz depois da festa: o álbum do dia"));
     }
   }
 
