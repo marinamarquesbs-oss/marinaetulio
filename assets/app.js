@@ -368,6 +368,7 @@
     d.addEventListener("close", () => d.remove());
     document.body.appendChild(d); d.showModal(); return d;
   }
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function abrirReserva(p) {
     dialogo((d, fechar) => {
       d.append(el("h3", "", p.nome), el("p", "", "Ao reservar, ele sai da lista pra ninguém repetir. Depois é só mandar o valor no Pix ou pagar no cartão."));
@@ -376,9 +377,9 @@
       const i1 = el("input"); i1.id = "res-nome"; i1.required = true; i1.maxLength = 80; i1.value = ls.get("nome", "");
       const l2 = el("label", "", "Telefone (opcional)"); l2.htmlFor = "res-tel";
       const i2 = el("input"); i2.id = "res-tel"; i2.inputMode = "tel"; i2.maxLength = 20; i2.value = ls.get("tel", "");
-      const l3 = el("label", "", "E-mail (opcional)"); l3.htmlFor = "res-email";
-      const i3 = el("input"); i3.id = "res-email"; i3.type = "email"; i3.inputMode = "email"; i3.maxLength = 120; i3.value = ls.get("email", "");
-      const n3 = el("p", "ob-nota", "Se quiser, a gente te manda um lembrete com o Pix por e-mail.");
+      const l3 = el("label", "", "E-mail"); l3.htmlFor = "res-email";
+      const i3 = el("input"); i3.id = "res-email"; i3.type = "email"; i3.inputMode = "email"; i3.maxLength = 120; i3.required = true; i3.autocomplete = "email"; i3.value = ls.get("email", "");
+      const n3 = el("p", "ob-nota", "A gente te manda por e-mail o Pix e um lembrete, pra você não esquecer.");
       const msg = el("p", "form-msg"); msg.setAttribute("role", "status");
       const ac = el("div", "acoes");
       const cancel = el("button", "btn ghost", "Cancelar"); cancel.type = "button"; cancel.addEventListener("click", fechar);
@@ -387,6 +388,7 @@
       f.addEventListener("submit", async ev => {
         ev.preventDefault();
         if (!i1.value.trim()) { msg.textContent = "Escreva seu nome pra gente saber quem agradecer."; return; }
+        if (!EMAIL_RE.test(i3.value.trim())) { msg.textContent = "Coloque um e-mail válido, pra gente te mandar o lembrete."; i3.focus(); return; }
         ok.disabled = true; ok.textContent = "Reservando…";
         try {
           await api.post({ action: "reservar", id: p.id, nome: i1.value.trim(), telefone: i2.value.trim(), email: i3.value.trim() });
@@ -535,8 +537,8 @@
       return;
     }
     if (prazo) $("#rsvpLead").textContent = "Confirme até " + prazo.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + ", pra gente saber quantos pratos colocar na mesa.";
-    const nome = $("#v-nome"), tel = $("#v-tel"), sel = $("#v-acomp"), nomes = $("#acompNomes");
-    nome.value = ls.get("nome", ""); tel.value = ls.get("tel", "");
+    const nome = $("#v-nome"), tel = $("#v-tel"), mail = $("#v-email"), sel = $("#v-acomp"), nomes = $("#acompNomes");
+    nome.value = ls.get("nome", ""); tel.value = ls.get("tel", ""); mail.value = ls.get("email", "");
     const setMax = max => {
       sel.textContent = "";
       for (let i = 0; i <= max; i++) { const o = el("option", "", i === 0 ? "Só eu" : "+" + i); o.value = i; sel.appendChild(o); }
@@ -565,11 +567,12 @@
       const digits = tel.value.replace(/\D/g, "");
       if (!nome.value.trim()) { msg.textContent = "Escreva seu nome."; nome.focus(); return; }
       if (digits.length < 10) { msg.textContent = "Coloque o telefone com DDD, pra gente conseguir te avisar."; tel.focus(); return; }
+      if (!EMAIL_RE.test(mail.value.trim())) { msg.textContent = "Coloque um e-mail válido."; mail.focus(); return; }
       const acomp = vai ? [...nomes.querySelectorAll(".acomp")].map(i => i.value.trim()) : [];
       const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando…";
       try {
-        await api.post({ action: "rsvp", codigo, nome: nome.value.trim(), telefone: tel.value.trim(), vai, acompanhantes: acomp });
-        ls.set("nome", nome.value.trim()); ls.set("tel", tel.value.trim());
+        await api.post({ action: "rsvp", codigo, nome: nome.value.trim(), telefone: tel.value.trim(), email: mail.value.trim(), vai, acompanhantes: acomp });
+        ls.set("nome", nome.value.trim()); ls.set("tel", tel.value.trim()); ls.set("email", mail.value.trim());
         agradecer(nome.value.trim().split(" ")[0], vai, acomp.length);
       } catch (e) { msg.textContent = e.message || "Não consegui enviar agora. Tente de novo."; btn.disabled = false; btn.textContent = "Confirmar"; }
     });
