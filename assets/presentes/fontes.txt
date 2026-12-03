@@ -81,3 +81,5 @@ p94 https://http2.mlstatic.com/D_NQ_NP_698874-MLB90197751157_082025-O.webp
 p95 https://images.samsung.com/is/image/samsung/p6pim/us/hw-b630f-za/gallery/us-b-series-soundbar-hw-b630f-hw-b630f-za-551239372?$product-details-jpg$
 p96 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
 p97 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-Echo-Dot-5-Gera-o-Amazon-Com-Alexa-Smart-Speaker-Branco_1791317929.jpg
+p98 https://http2.mlstatic.com/D_NQ_NP_681920-MLB93919056044_102025-O.webp
+p99 https://m.media-amazon.com/images/I/61-T5s0PZiL.jpg
