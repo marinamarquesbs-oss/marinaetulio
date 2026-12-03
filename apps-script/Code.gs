@@ -306,16 +306,17 @@ function resumoDiario() {
 /* ---------------- lembretes automáticos por e-mail ----------------
  * Roda todo dia às 10h (ative uma vez com ativarLembretesPagamento).
  * 1) Pagamento: presente reservado e ainda sem "pago" marcado
- *    - 1º e-mail com 3 dias; depois 1 por semana, até marcarem "pago" ou liberarem o presente
+ *    - 1º e-mail com 3 dias; depois 1 a cada 15 dias, até marcarem "pago" ou liberarem o presente
  *      (no máximo 4 e-mails, e nunca depois do chá);
  *    - com 7 dias, avisa vocês uma vez, pra decidir se liberam.
  * 2) Presença: quem reservou presente e ainda não respondeu se vai (nem sim nem não)
- *    - 1º e-mail 2 dias depois da reserva; depois 1 por semana;
+ *    - 1º e-mail 2 dias depois da reserva; depois 1 a cada 15 dias;
  *    - sempre 1 "último lembrete" na última semana antes do prazo; para no prazo.
  * Uma pessoa com vários presentes recebe 1 e-mail só de cada tipo.
  */
 const PAGO_SIM_ = /^(sim|s|x|ok|pago|true)$/i;
 const DIA_ = 864e5;
+const INTERVALO_ = 15; // dias entre um lembrete e outro
 function brl_(v) { return Number(v) ? " (R$ " + Number(v).toFixed(2).replace(".", ",") + ")" : ""; }
 function soDig_(s) { return String(s || "").replace(/\D/g, "").slice(-8); }
 function normNome_(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -344,8 +345,8 @@ function lembretesPagamento() {
     if (PAGO_SIM_.test(String(p.pago || "").trim())) return;
     const dias = Math.floor((agora - new Date(p.reservado_em)) / DIA_);
     const ult = ultimo(p.lembrete_em);
-    const vez = !ult ? dias >= 3 : (agora - ult) >= 7 * DIA_;
-    const n = !ult ? 0 : Math.round((ult - new Date(p.reservado_em)) / (7 * DIA_)); // ~quantos já foram
+    const vez = !ult ? dias >= 3 : (agora - ult) >= INTERVALO_ * DIA_;
+    const n = !ult ? 0 : Math.round((ult - new Date(p.reservado_em)) / (INTERVALO_ * DIA_)); // ~quantos já foram
     if (p.email && vez && agora < evento && n < 4) (pagar[String(p.email).toLowerCase()] = pagar[String(p.email).toLowerCase()] || []).push(p);
     if (dias >= 7 && !p.aviso_casal_em) { atrasados.push("• " + p.nome + ": " + p.reservado_por + (p.telefone ? " (" + String(p.telefone).replace(/^'/, "") + ")" : "") + ", reservado há " + dias + " dias"); setCampo_("Presentes", p._linha, "aviso_casal_em", agora); }
   });
@@ -365,7 +366,7 @@ function lembretesPagamento() {
   pres.forEach(p => {
     if (!p.email || respondeu(p)) return;
     const dias = Math.floor((agora - new Date(p.reservado_em)) / DIA_), ult = ultimo(p.lembrete_rsvp_em);
-    const vez = !ult ? dias >= 2 : ((agora - ult) >= 7 * DIA_ || (agora >= ultimaSemana && ult < ultimaSemana));
+    const vez = !ult ? dias >= 2 : ((agora - ult) >= INTERVALO_ * DIA_ || (agora >= ultimaSemana && ult < ultimaSemana));
     if (vez) (rsvp[String(p.email).toLowerCase()] = rsvp[String(p.email).toLowerCase()] || []).push(p);
   });
   Object.keys(rsvp).forEach(em => {
