@@ -342,7 +342,7 @@
       if (p.valor) card.appendChild(el("div", "preco", (p.tipo === "cota" ? "cota de " : "") + brl(p.valor)));
       const ac = el("div", "acoes");
       if (p.tipo === "cota") {
-        const b = el("button", "btn", "Presentear com Pix"); b.type = "button";
+        const b = el("button", "btn", "Presentear (Pix ou cartão)"); b.type = "button";
         b.addEventListener("click", () => abrirCota(p)); ac.appendChild(b);
       } else if (!p.reservado) {
         const b = el("button", "btn", "Vou dar esse"); b.type = "button";
