@@ -31,7 +31,7 @@ window.CASA = {
   // Cada presente também pode ter o seu próprio link com valor fixo (coluna link_cartao na planilha).
   // Links da InfinitePay por valor (cada presente abre o link do seu preço).
   cartao: { link: "", links: {
-    30: "",
+    30: "https://link.infinitepay.io/marina-afonso-a4g/VC1D-AC20SINq8G-30,00",
     50: "",
     60: "",
     70: "",
