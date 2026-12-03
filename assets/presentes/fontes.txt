@@ -83,3 +83,14 @@ p97 https://images.kabum.com.br/produtos/fotos/sync_mirakl/479237/xlarge/Alexa-E
 p98 https://http2.mlstatic.com/D_NQ_NP_681920-MLB93919056044_102025-O.webp
 p99 https://m.media-amazon.com/images/I/61-T5s0PZiL.jpg
 p64 https://http2.mlstatic.com/D_NQ_NP_717236-MLB113633497729_062026-O.webp
+c79 https://img.magnific.com/free-psd/reusable-shopping-bag-filled-with-fresh-fruits-vegetables-groceries_84443-65854.jpg?w=740&q=80
+c80 https://sottilecasa.cdn.magazord.com.br/img/2024/02/produto/33759/02-kit-2-tacas-de-cristal-vivaldi-p-vinho-especial-dia-dos-namorados-incolor.jpeg?ims=fit-in/800x800/filters:fill(white)
+c81 https://http2.mlstatic.com/D_NQ_NP_978455-MLB80894936762_122024-O-vaso-de-mesa-branco-sofisticado-com-planta-costela-de-adao.webp
+c82 https://cdn.iset.io/assets/72070/produtos/769/carvalho.jpg
+c83 https://imgnike-a.akamaihd.net/1300x1300/09833152A3.jpg
+c84 https://cdn.leroymerlin.com.br/products/mala_de_viagem_media_expansivel_em_abs_isiway_san_diego_cade_1567051642_7093_600x600.jpeg
+c85 https://i.pinimg.com/736x/99/1b/70/991b70d70d65f7b271bc2fe7441b7da8.jpg
+c86 https://m.media-amazon.com/images/I/61CE0jB7y2L._AC_UF894,1000_QL80_.jpg
+c88 https://images.tcdn.com.br/img/img_prod/1098943/caixa_de_papelao_mudanca_g_60x40x50cm_1und_35917_2_8b714efe87d2fb0b8e9be96c35ceecf4.jpg
+c89 https://images.kabum.com.br/produtos/fotos/sync_mirakl/486719/Roteador-Wireless-Huawei-Ax2-Wi-Fi-6-2-4GHz-5GHz-4-Amplificadores-Rede-Mesh-Controle-Dos-Pais-Branco_1730147354_gg.jpg
+c90 https://cdn.awsli.com.br/513/513134/produto/248767837/6e299877802748f3aebccc417cc8cf0d-faemnh8lrh.jpg
