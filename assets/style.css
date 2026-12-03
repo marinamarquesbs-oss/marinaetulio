@@ -230,7 +230,7 @@ textarea{min-height:110px;resize:vertical}
   .door-stage{min-height:100svh}
   .cap,.cap:nth-child(even){grid-template-columns:1fr}
   .cap:nth-child(even) .cap-foto{order:0}
-  .cap-foto{aspect-ratio:4/3}
+  .cap-foto{aspect-ratio:4/5;max-height:72svh}
   .capitulos{gap:64px}
   .evento,.fridge{grid-template-columns:1fr}
   .pix-box{grid-template-columns:1fr;justify-items:start}

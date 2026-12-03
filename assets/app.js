@@ -77,7 +77,7 @@
       if (partes.length === 2) md.append(el("span", "mo-l", partes[0]), el("span", "mo-e", "&"), el("span", "mo-l", partes[1]));
       else md.textContent = c.monograma || ""; }
     const capa = $("#capaFoto");
-    if (C.fotos && C.fotos.capa) capa.style.backgroundImage = "url(" + JSON.stringify(C.fotos.capa) + ")"; else capa.classList.add("ph");
+    if (C.fotos && C.fotos.capa) capa.style.backgroundImage = "url(" + JSON.stringify(C.fotos.capa) + ")", capa.style.backgroundPosition = C.fotos.capaPos || "center 30%"; else capa.classList.add("ph");
     if (DEMO) { const f = el("div", "demo-flag", "Prévia com dados de exemplo"); document.body.appendChild(f); }
 
     const stage = $("#doorStage");
@@ -182,7 +182,7 @@
     (C.historia || []).forEach((c, i) => {
       const art = el("article", "cap");
       const f = el("div", "cap-foto");
-      if (c.foto) { if (c.larga) f.classList.add("larga"); const img = el("img"); img.src = c.foto; img.alt = c.titulo; img.loading = "lazy"; f.appendChild(img); }
+      if (c.foto) { if (c.larga) f.classList.add("larga"); const img = el("img"); img.src = c.foto; img.alt = c.titulo; if (c.pos) img.style.objectPosition = c.pos; img.loading = "lazy"; f.appendChild(img); }
       else if (c.ilustracao === "match") {
         // sem foto juntos ainda: um celular com a primeira conversa
         f.classList.add("ilu-match");

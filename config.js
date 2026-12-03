@@ -38,7 +38,8 @@ window.CASA = {
   galeria: [],             // ex.: ["assets/fotos/festa1.jpg", ...]
 
   fotos: {
-    capa: "assets/fotos/capa.jpg"
+    capa: "assets/fotos/capa.jpg",
+    capaPos: "40% 26%"
   },
 
   // Texto de gratidão que abre a sala, antes dos capítulos. Editem à vontade.
@@ -75,15 +76,15 @@ window.CASA = {
 
   // Nossa história em capítulos. Textos são rascunhos: editem à vontade.
   historia: [
-    { titulo: "Do match ao réveillon", quando: "", foto: "assets/fotos/reveillon.jpg",
+    { titulo: "Do match ao réveillon", quando: "", foto: "assets/fotos/reveillon.jpg", pos: "40% 22%",
       texto: "Um aplicativo, uma conversa que não acabava e aquela sensação de que ia dar em alguma coisa. Com duas semanas de conversa, a gente fez o que ninguém sensato faria: viajou junto no ano novo. Foram 9 dias de viagem, e a gente voltou sabendo que era pra valer. A decisão mais imprudente e mais certa das nossas vidas." },
-    { titulo: "No Topo do Mundo", quando: "13 de fevereiro de 2026", foto: "assets/fotos/topo-do-mundo.jpg",
+    { titulo: "No Topo do Mundo", quando: "13 de fevereiro de 2026", foto: "assets/fotos/topo-do-mundo.jpg", pos: "50% 36%",
       texto: "O pedido de namoro veio em 13 de fevereiro, lá no alto, no restaurante Topo do Mundo, com a cidade inteira brilhando lá embaixo e as alianças na mão. E a data não foi à toa: 13 é Galo. O sim veio mais rápido que a sobremesa." },
-    { titulo: "São Thomé das Letras", quando: "", foto: "assets/fotos/sao-thome.jpg",
+    { titulo: "São Thomé das Letras", quando: "", foto: "assets/fotos/sao-thome.jpg", pos: "50% 58%",
       texto: "Pedra, pôr do sol e um céu que não cabia na foto. Foi lá que a gente começou a sonhar com um lugar só nosso." },
-    { titulo: "Ouro Preto", quando: "", foto: "assets/fotos/ouro-preto.jpg",
+    { titulo: "Ouro Preto", quando: "", foto: "assets/fotos/ouro-preto.jpg", pos: "32% 26%",
       texto: "Ladeiras, igrejas barrocas e perna doendo. Descobrimos que somos ótimos de viagem e péssimos de subida." },
-    { titulo: "Na arquibancada", quando: "", foto: "assets/fotos/arquibancada.jpg",
+    { titulo: "Na arquibancada", quando: "", foto: "assets/fotos/arquibancada.jpg", pos: "50% 18%",
       texto: "Tem coisa que a gente divide sem discutir: o hambúrguer, o sofá e o Galo. Ganhando ou perdendo, a gente grita junto." },
     { titulo: "A primeira casa", quando: "", foto: "",
       texto: "E agora ela existe: nosso primeiro lar juntos, do jeitinho da gente. Só falta encher de gente querida. Ou seja, falta você." }
