@@ -332,7 +332,7 @@
       const ico = el("div", "ico", (p.nome || "?").trim().charAt(0).toUpperCase()); ico.style.background = PASTEIS[i % 5];
       if (/^[a-z0-9]+$/i.test(p.id || "")) {
         const fig = el("div", "gift-foto"); const im = el("img"); im.alt = p.nome || ""; im.loading = "lazy";
-        im.src = "assets/presentes/" + p.id + ".jpg?v=" + (C.fotosPresentesV || 1);
+        im.src = (C.fotosExternas && C.fotosExternas[p.id]) || ("assets/presentes/" + p.id + ".jpg?v=" + (C.fotosPresentesV || 1));
         im.addEventListener("error", () => { fig.replaceWith(ico); });
         fig.appendChild(im); card.appendChild(fig);
       } else card.appendChild(ico);

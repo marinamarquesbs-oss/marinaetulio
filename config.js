@@ -86,6 +86,10 @@ window.CASA = {
 
   // Fotinhos de criança espalhadas pelo site (secao = id da seção).
   fotosPresentesV: 1,
+  // Fotos de presentes vindas da internet (quando não há arquivo em assets/presentes/).
+  fotosExternas: {
+    p100: "https://i5.walmartimages.com/asr/e1024dd1-ffaf-43f5-8e77-7d2cc2e02709.2ddf6e546d0a82e2eb668de880aed2e7.jpeg"
+  },
   valorLivreMinimo: 250,   // presente em valor livre (aba "Pix ou cartão"): a partir de quanto
   minis: [
     { secao: "sala", foto: "assets/fotos/mini-marina-boias.jpg", legenda: "Marina mergulhando na nossa história" },
