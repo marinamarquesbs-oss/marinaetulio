@@ -88,6 +88,7 @@ window.CASA = {
   fotosPresentesV: 1,
   // Fotos de presentes vindas da internet (quando não há arquivo em assets/presentes/).
   fotosExternas: {
+    p20: "https://www.nespresso.com/ecom/medias/sys_master/public/45930911793182/EssenzaMiniPretaFrontal-Gallery.png?impolicy=medium&imwidth=800&imdensity=1",
     p100: "https://i5.walmartimages.com/asr/e1024dd1-ffaf-43f5-8e77-7d2cc2e02709.2ddf6e546d0a82e2eb668de880aed2e7.jpeg"
   },
   valorLivreMinimo: 250,   // presente em valor livre (aba "Pix ou cartão"): a partir de quanto
