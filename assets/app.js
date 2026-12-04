@@ -279,9 +279,19 @@
   }
   function copiar(txt, fallbackEl) {
     const ok = () => toast("Copiado! Agora é só colar no app do banco.");
-    try {
-      navigator.clipboard.writeText(txt).then(ok, () => selecionar(fallbackEl));
-    } catch (e) { selecionar(fallbackEl); }
+    // Navegadores dentro do WhatsApp/Instagram bloqueiam o clipboard moderno: usa o método antigo primeiro, que funciona neles.
+    const antigo = () => {
+      let feito = false;
+      try {
+        const t = document.createElement("textarea"); t.value = txt; t.setAttribute("readonly", "");
+        t.style.position = "fixed"; t.style.top = "0"; t.style.opacity = "0"; document.body.appendChild(t);
+        t.focus(); t.select(); t.setSelectionRange(0, txt.length); feito = document.execCommand("copy"); t.remove();
+      } catch (e) { feito = false; }
+      return feito;
+    };
+    if (antigo()) { ok(); return; }
+    try { navigator.clipboard.writeText(txt).then(ok, () => selecionar(fallbackEl)); }
+    catch (e) { selecionar(fallbackEl); }
   }
   function selecionar(n) { const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado: copie com Ctrl+C ou segurando o dedo."); }
 
