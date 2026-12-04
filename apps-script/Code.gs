@@ -272,6 +272,7 @@ function admin_(b) {
       if (ex) ["reservado_por", "telefone", "reservado_em", "pago", "email", "lembrete_em", "aviso_casal_em", "lembrete_rsvp_em"].forEach(c => setCampo_("Presentes", ex._linha, c, ""));
       return { ok: true };
     }
+    case "lembrarPagamento": return lembrarPagamentoAgora_(b.id);
     case "marcarPago": {
       const ex = linhas_("Presentes").find(x => String(x.id) === String(b.id));
       if (ex) setCampo_("Presentes", ex._linha, "pago", b.pago ? "sim" : "");
@@ -323,6 +324,32 @@ function normNome_(s) { return String(s || "").normalize("NFD").replace(/[\u0300
 function enviar_(para, assunto, corpo) {
   try { MailApp.sendEmail({ to: para, name: "Marina e Marco Túlio", subject: assunto, body: corpo }); return true; } catch (e) { console.warn(e); return false; }
 }
+/* Manda 1 e-mail por pessoa (agrupando os presentes dela) e marca lembrete_em. Devolve quantas pessoas receberam. */
+function enviarLembretesPagamento_(pagar, site, agora) {
+  let n = 0;
+  Object.keys(pagar).forEach(em => {
+    const ps = pagar[em], primeiro = String(ps[0].reservado_por).split(" ")[0];
+    const lista = ps.map(p => "• " + p.nome + brl_(p.valor)).join("\n");
+    const ok = enviar_(em, "Seu presente pra nossa casa nova 💛",
+      "Oi, " + primeiro + "!\n\nPassando só pra lembrar, com carinho, " + (ps.length > 1 ? "dos presentes que você reservou" : "do presente que você reservou") + " pra nossa casa nova:\n" + lista +
+      "\n\nSe já mandou, pode desconsiderar este e-mail, e muito obrigado! Se ainda não, o Pix e o cartão estão aqui: " + site + "/#presentes\n\nUm abraço,\nMarina e Marco Túlio");
+    if (ok) { n++; ps.forEach(p => setCampo_("Presentes", p._linha, "lembrete_em", agora)); }
+  });
+  return n;
+}
+/* Botão do painel: lembra agora quem reservou e não pagou (sem esperar os 15 dias).
+ * Sem id: todas as reservas sem "pago" feitas há 1 dia ou mais. Com id: só aquele presente. */
+function lembrarPagamentoAgora_(id) {
+  cabecalhos_();
+  const site = (props_().getProperty("SITE_URL") || "").replace(/\/$/, ""), agora = new Date(), pagar = {}, semEmail = [];
+  linhas_("Presentes").forEach(p => {
+    if (p.tipo === "cota" || !p.reservado_por || !p.reservado_em || PAGO_SIM_.test(String(p.pago || "").trim())) return;
+    if (id ? String(p.id) !== String(id) : (agora - new Date(p.reservado_em)) < DIA_) return;
+    if (!p.email) { semEmail.push(p.reservado_por + " (" + p.nome + ")"); return; }
+    (pagar[String(p.email).toLowerCase()] = pagar[String(p.email).toLowerCase()] || []).push(p);
+  });
+  return { ok: true, enviados: enviarLembretesPagamento_(pagar, site, agora), semEmail };
+}
 function lembretesPagamento() {
   cabecalhos_();
   const site = (props_().getProperty("SITE_URL") || "").replace(/\/$/, "");
@@ -350,14 +377,7 @@ function lembretesPagamento() {
     if (p.email && vez && agora < evento && n < 4) (pagar[String(p.email).toLowerCase()] = pagar[String(p.email).toLowerCase()] || []).push(p);
     if (dias >= 7 && !p.aviso_casal_em) { atrasados.push("• " + p.nome + ": " + p.reservado_por + (p.telefone ? " (" + String(p.telefone).replace(/^'/, "") + ")" : "") + ", reservado há " + dias + " dias"); setCampo_("Presentes", p._linha, "aviso_casal_em", agora); }
   });
-  Object.keys(pagar).forEach(em => {
-    const ps = pagar[em], primeiro = String(ps[0].reservado_por).split(" ")[0];
-    const lista = ps.map(p => "• " + p.nome + brl_(p.valor)).join("\n");
-    const ok = enviar_(em, "Seu presente pra nossa casa nova 💛",
-      "Oi, " + primeiro + "!\n\nPassando só pra lembrar, com carinho, " + (ps.length > 1 ? "dos presentes que você reservou" : "do presente que você reservou") + " pra nossa casa nova:\n" + lista +
-      "\n\nSe já mandou, pode desconsiderar este e-mail, e muito obrigado! Se ainda não, o Pix e o cartão estão aqui: " + site + "/#presentes\n\nUm abraço,\nMarina e Marco Túlio");
-    if (ok) ps.forEach(p => setCampo_("Presentes", p._linha, "lembrete_em", agora));
-  });
+  enviarLembretesPagamento_(pagar, site, agora);
   if (atrasados.length) avisar_("🎁 Presentes reservados sem pagamento há uma semana", atrasados.join("\n") + "\n\nSe já receberam, marquem \"pago\" no painel. Se não, dá pra mandar um lembrete no WhatsApp ou liberar o presente: " + site + "/admin.html");
 
   // 2) presença
