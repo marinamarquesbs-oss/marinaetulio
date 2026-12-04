@@ -194,10 +194,10 @@ function render(){
     const pagoSim=p=>/^(sim|s|x|ok|pago|true)$/i.test(String(p.pago||"").trim());
     const pend=res.filter(p=>!pagoSim(p)&&dias(p.reservado_em)>=3);
     const cr=el("div","card");cr.appendChild(el("h3","","Reservas ("+res.length+")"));
-    cr.appendChild(el("p","muted",pend.length?pend.length+" reserva(s) sem pagamento marcado há 3 dias ou mais, em amarelo. Toque em \"Lembrar\" pra mandar uma mensagem gentil no WhatsApp da pessoa.":"Quando alguém pagar, toque em \"Marcar pago\". Reservas sem pagamento há 3 dias ou mais ficam em amarelo."));
+    cr.appendChild(el("p","muted",pend.length?pend.length+" reserva(s) sem pagamento marcado há 3 dias ou mais, em amarelo. Use o botão de e-mail abaixo, ou o \"WhatsApp\" de cada pessoa.":"Quando alguém pagar, toque em \"Marcar pago\". Reservas sem pagamento há 3 dias ou mais ficam em amarelo."));
     const tr=tabela(["Presente","Quem","Reservado","Pago?",""],res.map(p=>{
       const acts=el("div","row"),pg=pagoSim(p);
-      if(p.telefone&&!pg)acts.appendChild(a("Lembrar",zap(p.telefone,"Oi, "+String(p.reservado_por).split(" ")[0]+"! Tudo bem? Passando só pra lembrar com carinho do presente que você reservou pra nossa casa nova: "+p.nome+(p.valor?" ("+Number(p.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+")":"")+". Se já mandou, desconsidera e muito obrigado! O Pix e o cartão estão aqui: "+site()+"/#presentes 💛 "+nomeCasal())));
+      if(p.telefone&&!pg)acts.appendChild(a("WhatsApp",zap(p.telefone,"Oi, "+String(p.reservado_por).split(" ")[0]+"! Tudo bem? Passando só pra lembrar com carinho do presente que você reservou pra nossa casa nova: "+p.nome+(p.valor?" ("+Number(p.valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+")":"")+". Se já mandou, desconsidera e muito obrigado! O Pix e o cartão estão aqui: "+site()+"/#presentes 💛 "+nomeCasal())));
       acts.appendChild(btn(pg?"Desmarcar":"Marcar pago","g",async()=>{try{await call("marcarPago",{id:p.id,pago:!pg});await recarregar()}catch(e){alertMsg(/desconhecida/i.test(e.message)?"Pra esse botão funcionar, falta atualizar o Apps Script. Por enquanto, escreva \"sim\" na coluna \"pago\" da planilha (aba Presentes).":e.message)}}));
       acts.appendChild(btn("Liberar","r",async()=>{if(confirm("Liberar "+p.nome+" pra outra pessoa?")){await call("liberarPresente",{id:p.id});await recarregar()}}));
       const d=dias(p.reservado_em);
