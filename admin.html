@@ -204,7 +204,7 @@ function render(){
       return [p.nome,p.reservado_por+(p.telefone?" · "+p.telefone:"")+(p.email?" · "+p.email:"")+(p.lembrete_em?" (lembrete por e-mail enviado)":""),p.reservado_em?(d===0?"hoje":d===1?"ontem":"há "+d+" dias"):"",pill(pg?"sim":"pend"),acts]}));
     res.forEach((p,i)=>{if(!pagoSim(p)&&dias(p.reservado_em)>=3)tr.querySelectorAll("tr")[i+1].className="conferir"});
     tr.querySelectorAll("td span.pill").forEach(x=>{if(x.classList.contains("sim"))x.textContent="pago";else x.textContent="aguardando"});
-    const alvo=res.filter(p=>!pagoSim(p)&&dias(p.reservado_em)>=1);
+    const alvo=res.filter(p=>!pagoSim(p));
     if(alvo.length){
       const comEmail=new Set(alvo.filter(p=>p.email).map(p=>String(p.email).toLowerCase())).size;
       const linha=el("div","row");let armado=false;
@@ -212,10 +212,10 @@ function render(){
       be.addEventListener("click",async()=>{
         if(!armado){armado=true;be.textContent="Toque de novo pra confirmar o envio";setTimeout(()=>{if(armado){armado=false;be.textContent="✉️ Enviar lembrete por e-mail agora ("+comEmail+" pessoa"+(comEmail===1?"":"s")+")"}},6000);return}
         armado=false;be.disabled=true;be.textContent="Enviando…";
-        try{const r=await call("lembrarPagamento",{});await recarregar();alertMsg("✅ Lembrete enviado por e-mail para "+r.enviados+" pessoa(s)."+(r.semEmail&&r.semEmail.length?" Sem e-mail (use o WhatsApp): "+r.semEmail.join(", ")+".":""))}
+        try{let env=0;const sem=[];for(const p of alvo){const r=await call("lembrarPagamento",{id:p.id});env+=r.enviados||0;(r.semEmail||[]).forEach(x=>sem.push(x))}await recarregar();alertMsg("✅ Lembrete enviado por e-mail: "+env+" e-mail(s)."+(sem.length?" Sem e-mail (use o WhatsApp): "+sem.join(", ")+".":""))}
         catch(e){alertMsg(/desconhecida/i.test(e.message)?"Pra esse botão funcionar, falta atualizar o Apps Script com o código novo.":e.message);be.disabled=false}
       });
-      linha.append(be,el("span","muted"," Vai para quem reservou há 1 dia ou mais e ainda não pagou. Cada pessoa recebe 1 e-mail com todos os presentes dela."));
+      linha.append(be,el("span","muted"," Vai para todo mundo que reservou e ainda não pagou (1 e-mail por presente)."));
       cr.appendChild(linha);
     }
     cr.appendChild(tr);v.appendChild(cr);
