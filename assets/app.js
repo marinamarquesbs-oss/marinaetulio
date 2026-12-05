@@ -314,6 +314,34 @@
 
   /* ---------------- presentes ---------------- */
   let presentes = [], filtro = "item"; const abertos = new Set();
+  function cardPresente(p, i, destaque) {
+      const card = el("article", "gift" + (p.reservado ? " reservado" : ""));
+      const ico = el("div", "ico", (p.nome || "?").trim().charAt(0).toUpperCase()); ico.style.background = PASTEIS[i % 5];
+      if (/^[a-z0-9]+$/i.test(p.id || "")) {
+        const fig = el("div", "gift-foto"); const im = el("img"); im.alt = p.nome || ""; im.loading = "lazy";
+        im.src = (C.fotosExternas && C.fotosExternas[p.id]) || ("assets/presentes/" + p.id + ".jpg?v=" + (C.fotosPresentesV || 1));
+        im.addEventListener("error", () => { fig.replaceWith(ico); });
+        fig.appendChild(im); card.appendChild(fig);
+      } else card.appendChild(ico);
+      if (p.reservado) card.appendChild(el("span", "selo", "Reservado"));
+      if (destaque) card.classList.add("destaque");
+      card.appendChild(el("h3", "", p.nome));
+      if (p.descricao) card.appendChild(el("p", "", p.descricao));
+      if (p.valor) card.appendChild(el("div", "preco", (p.tipo === "cota" ? "cota de " : "") + brl(p.valor)));
+      const ac = el("div", "acoes");
+      if (p.tipo === "cota") {
+        const b = el("button", "btn", "Presentear (Pix ou cartão)"); b.type = "button";
+        b.addEventListener("click", () => abrirCota(p)); ac.appendChild(b);
+      } else if (!p.reservado) {
+        const b = el("button", "btn", "Vou dar esse"); b.type = "button";
+        b.addEventListener("click", () => abrirReserva(p)); ac.appendChild(b);
+      }
+      if (p.link && /^https:\/\//.test(p.link) && !p.reservado) {
+        const a = el("a", "btn ghost", "Ver na loja"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a);
+      }
+      if (ac.childNodes.length) card.appendChild(ac);
+      return card;
+  }
   function renderPresentes() {
     const box = $("#presentes"), pixBox = $("#pixBox");
     box.textContent = "";
@@ -321,6 +349,23 @@
     box.hidden = false; pixBox.hidden = true;
     let lista = presentes.filter(p => (p.tipo || "item") === filtro);
     if (!lista.length) { box.appendChild(el("p", "mural-vazio", "Em breve!")); return; }
+    if (filtro === "item") {
+      const cotas = presentes.filter(p => p.tipo === "cota");
+      if (cotas.length) {
+        const dst = el("section", "cotas-destaque");
+        dst.appendChild(el("h3", "cd-titulo", "O que a gente mais precisa ❤️"));
+        dst.appendChild(el("p", "cd-sub", "Dá pra juntar com outras pessoas: cada um manda uma cota e o presente sai inteiro."));
+        const fila = el("div", "cd-fila");
+        cotas.slice(0, C.cotasDestaque || 4).forEach((p, i) => fila.appendChild(cardPresente(p, i, true)));
+        dst.appendChild(fila);
+        if (cotas.length > (C.cotasDestaque || 4)) {
+          const ver = el("button", "btn ghost", "Ver todas as cotas"); ver.type = "button";
+          ver.addEventListener("click", () => { const t = $("#f-cota"); if (t) t.click(); });
+          dst.appendChild(ver);
+        }
+        box.appendChild(dst);
+      }
+    }
     const cats = filtro === "item" ? [...new Set(lista.map(p => p.categoria || "Outros"))] : [];
     const grupos = cats.length > 1 ? cats : [null];
     grupos.forEach(g => {
@@ -337,33 +382,7 @@
       box.appendChild(det);
     }
     sub.sort((a, b) => (a.reservado ? 1 : 0) - (b.reservado ? 1 : 0));
-    sub.forEach((p, i) => {
-      const card = el("article", "gift" + (p.reservado ? " reservado" : ""));
-      const ico = el("div", "ico", (p.nome || "?").trim().charAt(0).toUpperCase()); ico.style.background = PASTEIS[i % 5];
-      if (/^[a-z0-9]+$/i.test(p.id || "")) {
-        const fig = el("div", "gift-foto"); const im = el("img"); im.alt = p.nome || ""; im.loading = "lazy";
-        im.src = (C.fotosExternas && C.fotosExternas[p.id]) || ("assets/presentes/" + p.id + ".jpg?v=" + (C.fotosPresentesV || 1));
-        im.addEventListener("error", () => { fig.replaceWith(ico); });
-        fig.appendChild(im); card.appendChild(fig);
-      } else card.appendChild(ico);
-      if (p.reservado) card.appendChild(el("span", "selo", "Reservado"));
-      card.appendChild(el("h3", "", p.nome));
-      if (p.descricao) card.appendChild(el("p", "", p.descricao));
-      if (p.valor) card.appendChild(el("div", "preco", (p.tipo === "cota" ? "cota de " : "") + brl(p.valor)));
-      const ac = el("div", "acoes");
-      if (p.tipo === "cota") {
-        const b = el("button", "btn", "Presentear (Pix ou cartão)"); b.type = "button";
-        b.addEventListener("click", () => abrirCota(p)); ac.appendChild(b);
-      } else if (!p.reservado) {
-        const b = el("button", "btn", "Vou dar esse"); b.type = "button";
-        b.addEventListener("click", () => abrirReserva(p)); ac.appendChild(b);
-      }
-      if (p.link && /^https:\/\//.test(p.link) && !p.reservado) {
-        const a = el("a", "btn ghost", "Ver na loja"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a);
-      }
-      if (ac.childNodes.length) card.appendChild(ac);
-      alvo.appendChild(card);
-    });
+    sub.forEach((p, i) => alvo.appendChild(cardPresente(p, i)));
     });
   }
   function initFiltros() {
