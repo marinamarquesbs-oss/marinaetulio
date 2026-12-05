@@ -476,8 +476,7 @@
       d.appendChild(box);
       if (p.aPartir) renderPix(box, null, p.nome + " · a partir de " + brl(p.valor), "COTA" + p.id, p.valor);
       else renderPix(box, p.valor, p.nome, "COTA" + p.id);
-      const bc = p.aPartir ? botaoCartao(null, null) : botaoCartao(p, p.valor);
-      if (p.aPartir && bc.tagName === "A") bc.addEventListener("click", () => toast("No cartão, a cota também é a partir de " + brl(p.valor) + "."));
+      const bc = botaoCartao(p, p.valor);
       const cart = el("div", "acoes"); cart.style.justifyContent = "flex-start";
       cart.append(el("span", "ob-nota", "Prefere cartão?"), bc); d.appendChild(cart);
       const ac = el("div", "acoes"); const b = el("button", "btn ghost", "Fechar"); b.type = "button"; b.addEventListener("click", fechar);
