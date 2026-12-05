@@ -254,7 +254,7 @@
       f("62", f("05", (txid || "***").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")) + "6304";
     return s + crc16(s);
   }
-  function renderPix(container, valor, titulo, txid) {
+  function renderPix(container, valor, titulo, txid, minimo) {
     container.textContent = "";
     const p = C.pix || {};
     const qr = el("div", "qr"); const info = el("div");
@@ -267,7 +267,7 @@
     const code = pixPayload(valor, txid);
     try { new QRCode(qr, { text: code, width: 400, height: 400, correctLevel: QRCode.CorrectLevel.M }); }
     catch (e) { qr.appendChild(el("span", "fechado", "Use o copia e cola")); }
-    info.appendChild(el("p", "", valor ? "Valor: " + brl(valor) + ". Abra o app do banco e escaneie, ou use o Pix copia e cola." : (C.valorLivreMinimo ? "Você escolhe o valor no app do banco, a partir de " + brl(C.valorLivreMinimo) + ". " : "Escolha o valor no app do banco. ") + "Pode escanear ou usar o copia e cola."));
+    info.appendChild(el("p", "", valor ? "Valor: " + brl(valor) + ". Abra o app do banco e escaneie, ou use o Pix copia e cola." : ((minimo || C.valorLivreMinimo) ? "Você escolhe o valor no app do banco, a partir de " + brl(minimo || C.valorLivreMinimo) + ". " : "Escolha o valor no app do banco. ") + "Pode escanear ou usar o copia e cola."));
     const c = el("code", "", code); info.appendChild(c);
     const ac = el("div", "acoes");
     const b1 = el("button", "btn", "Copiar Pix copia e cola"); b1.type = "button";
@@ -314,6 +314,11 @@
 
   /* ---------------- presentes ---------------- */
   let presentes = [], filtro = "item"; const abertos = new Set();
+  // Cotas com valor mínimo ("a partir de"), definidas em config.js > cotaAPartir.
+  function aplicarAPartir(p) {
+    const m = C.cotaAPartir && C.cotaAPartir[p.id];
+    return m ? Object.assign({}, p, { tipo: "cota", valor: m, aPartir: true }) : p;
+  }
   function cardPresente(p, i, destaque) {
       const card = el("article", "gift" + (p.reservado ? " reservado" : ""));
       const ico = el("div", "ico", (p.nome || "?").trim().charAt(0).toUpperCase()); ico.style.background = PASTEIS[i % 5];
@@ -327,7 +332,8 @@
       if (destaque) card.classList.add("destaque");
       card.appendChild(el("h3", "", p.nome));
       if (p.descricao) card.appendChild(el("p", "", p.descricao));
-      if (p.valor) card.appendChild(el("div", "preco", (p.tipo === "cota" ? "cota de " : "") + brl(p.valor)));
+      if (p.valor) card.appendChild(el("div", "preco", (p.tipo === "cota" ? (p.aPartir ? "cota a partir de " : "cota de ") : "") + brl(p.valor)));
+      if (p.tipo === "cota") card.classList.add("cota");
       const ac = el("div", "acoes");
       if (p.tipo === "cota") {
         const b = el("button", "btn", "Presentear (Pix ou cartão)"); b.type = "button";
@@ -468,9 +474,12 @@
     dialogo((d, fechar) => {
       const box = el("div", "pix-box"); box.style.border = "0"; box.style.padding = "0";
       d.appendChild(box);
-      renderPix(box, p.valor, p.nome, "COTA" + p.id);
+      if (p.aPartir) renderPix(box, null, p.nome + " · a partir de " + brl(p.valor), "COTA" + p.id, p.valor);
+      else renderPix(box, p.valor, p.nome, "COTA" + p.id);
+      const bc = p.aPartir ? botaoCartao(null, null) : botaoCartao(p, p.valor);
+      if (p.aPartir && bc.tagName === "A") bc.addEventListener("click", () => toast("No cartão, a cota também é a partir de " + brl(p.valor) + "."));
       const cart = el("div", "acoes"); cart.style.justifyContent = "flex-start";
-      cart.append(el("span", "ob-nota", "Prefere cartão?"), botaoCartao(p, p.valor)); d.appendChild(cart);
+      cart.append(el("span", "ob-nota", "Prefere cartão?"), bc); d.appendChild(cart);
       const ac = el("div", "acoes"); const b = el("button", "btn ghost", "Fechar"); b.type = "button"; b.addEventListener("click", fechar);
       ac.appendChild(b); d.appendChild(ac);
       if (!DEMO) api.post({ action: "cotaAberta", id: p.id }).catch(() => {});
@@ -809,7 +818,7 @@
   async function carregar() {
     try {
       const j = await api.get("bootstrap", { code: codigo || null });
-      presentes = j.presentes || []; renderPresentes();
+      presentes = (j.presentes || []).map(aplicarAPartir); renderPresentes();
       renderMural(j.recados || []);
       aplicarConvidado(j.convidado);
       renderCapsula(j.capsula); renderConselhos(j.conselhos || []);
