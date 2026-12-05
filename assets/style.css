@@ -225,7 +225,7 @@ textarea{min-height:110px;resize:vertical}
 /* ---------- Responsivo ---------- */
 @media (max-width:860px){
   .behind{position:relative;inset:auto;grid-template-columns:1fr;grid-template-rows:auto auto}
-  .capa-foto{height:44svh;min-height:280px}
+  .capa-foto{height:56svh;min-height:320px;background-size:125% auto!important;background-position:48% 24%!important}
   .behind-text{padding:28px max(20px,env(safe-area-inset-right,0px)) 96px max(20px,env(safe-area-inset-left,0px));gap:14px}
   .door-stage{min-height:100svh}
   .cap,.cap:nth-child(even){grid-template-columns:1fr}
