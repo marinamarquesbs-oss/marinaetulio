@@ -161,8 +161,8 @@ function reservar_(b) {
   setCampo_("Presentes", p._linha, "telefone", "'" + limpa_(b.telefone, 20));
   setCampo_("Presentes", p._linha, "reservado_em", new Date());
   const email = emailOk_(b.email);
-  if (p.tipo !== "cota") { setCampo_("Presentes", p._linha, "email", email); setCampo_("Presentes", p._linha, "pago", ""); setCampo_("Presentes", p._linha, "lembrete_em", ""); setCampo_("Presentes", p._linha, "aviso_casal_em", ""); setCampo_("Presentes", p._linha, "lembrete_rsvp_em", ""); }
-  avisar_("🎁 " + nome + " reservou: " + p.nome, "Telefone: " + limpa_(b.telefone, 20) + (email ? "\nE-mail: " + email : ""));
+  if (p.tipo !== "cota") { setCampo_("Presentes", p._linha, "email", email); setCampo_("Presentes", p._linha, "pago", b.jaPaguei ? "sim" : ""); setCampo_("Presentes", p._linha, "lembrete_em", ""); setCampo_("Presentes", p._linha, "aviso_casal_em", ""); setCampo_("Presentes", p._linha, "lembrete_rsvp_em", ""); }
+  avisar_("🎁 " + nome + (b.jaPaguei ? " deu (disse que já pagou): " : " reservou: ") + p.nome, "Telefone: " + limpa_(b.telefone, 20) + (email ? "\nE-mail: " + email : ""));
   return { ok: true };
 }
 function cotaAberta_(b) {

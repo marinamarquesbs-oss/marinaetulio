@@ -406,7 +406,12 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function abrirReserva(p) {
     dialogo((d, fechar) => {
-      d.append(el("h3", "", p.nome), el("p", "", "Ao reservar, ele sai da lista pra ninguém repetir. Depois é só mandar o valor no Pix ou pagar no cartão."));
+      d.append(el("h3", "", p.nome), el("p", "", "1) Faça o pagamento no Pix ou no cartão (dá pra parcelar). 2) Depois, coloque seu nome aqui embaixo e toque em \"Já paguei\": aí ele sai da lista pra ninguém repetir."));
+      const pg = el("div", "pix-box"); pg.style.border = "0"; pg.style.padding = "0";
+      renderPix(pg, p.valor, "Pix de " + brl(p.valor), "PRES" + p.id);
+      const pc = el("div", "acoes"); pc.style.justifyContent = "flex-start";
+      pc.append(el("span", "ob-nota", "Prefere cartão?"), botaoCartao(p, p.valor));
+      d.append(pg, pc, el("h3", "", "Já pagou?"));
       const f = el("form");
       const l1 = el("label", "", "Seu nome"); l1.htmlFor = "res-nome";
       const i1 = el("input"); i1.id = "res-nome"; i1.required = true; i1.maxLength = 80; i1.value = ls.get("nome", "");
@@ -414,34 +419,34 @@
       const i2 = el("input"); i2.id = "res-tel"; i2.inputMode = "tel"; i2.maxLength = 20; i2.value = ls.get("tel", "");
       const l3 = el("label", "", "E-mail"); l3.htmlFor = "res-email";
       const i3 = el("input"); i3.id = "res-email"; i3.type = "email"; i3.inputMode = "email"; i3.maxLength = 120; i3.required = true; i3.autocomplete = "email"; i3.value = ls.get("email", "");
-      const n3 = el("p", "ob-nota", "A gente te manda por e-mail o Pix e um lembrete, pra você não esquecer.");
+      const n3 = el("p", "ob-nota", "Pra gente te agradecer direitinho.");
       const msg = el("p", "form-msg"); msg.setAttribute("role", "status");
       const ac = el("div", "acoes");
       const cancel = el("button", "btn ghost", "Cancelar"); cancel.type = "button"; cancel.addEventListener("click", fechar);
-      const ok = el("button", "btn", "Reservar"); ok.type = "submit";
+      const ok = el("button", "btn", "Já paguei, tirar da lista"); ok.type = "submit";
       ac.append(cancel, ok); f.append(l1, i1, l2, i2, l3, i3, n3, msg, ac); d.appendChild(f);
       f.addEventListener("submit", async ev => {
         ev.preventDefault();
         if (!i1.value.trim()) { msg.textContent = "Escreva seu nome pra gente saber quem agradecer."; return; }
         if (!EMAIL_RE.test(i3.value.trim())) { msg.textContent = "Coloque um e-mail válido, pra gente te mandar o lembrete."; i3.focus(); return; }
-        ok.disabled = true; ok.textContent = "Reservando…";
+        ok.disabled = true; ok.textContent = "Enviando…";
         try {
-          await api.post({ action: "reservar", id: p.id, nome: i1.value.trim(), telefone: i2.value.trim(), email: i3.value.trim() });
+          await api.post({ action: "reservar", id: p.id, nome: i1.value.trim(), telefone: i2.value.trim(), email: i3.value.trim(), jaPaguei: true });
           ls.set("nome", i1.value.trim()); if (i2.value.trim()) ls.set("tel", i2.value.trim()); if (i3.value.trim()) ls.set("email", i3.value.trim());
           p.reservado = true; renderPresentes(); fechar();
-          posReserva(p, i1.value.trim());
-        } catch (e) { msg.textContent = e.message || "Não deu certo agora. Tente de novo em instantes."; ok.disabled = false; ok.textContent = "Reservar"; await carregar(); }
+          posReserva(p, i1.value.trim(), true);
+        } catch (e) { msg.textContent = /reservado por outra/i.test(e.message || "") ? "Poxa, outra pessoa acabou de dar esse presente. Se você já pagou, fica tranquilo: manda uma mensagem pra gente que a gente troca por outro. 💛" : (e.message || "Não deu certo agora. Tente de novo em instantes."); ok.disabled = false; ok.textContent = "Já paguei, tirar da lista"; await carregar(); }
       });
     });
   }
   /* Depois de reservar: agradecimento + escolha entre comprar na loja ou mandar o valor por Pix */
-  function posReserva(p, nome) {
+  function posReserva(p, nome, pago) {
     const primeiro = nome.split(" ")[0];
     const c = C.casal || {};
     dialogo((d, fechar) => {
       d.classList.add("obrigado-dlg");
       d.append(
-        el("p", "ob-kicker", "Reservado pra você"),
+        el("p", "ob-kicker", pago ? "Presente recebido" : "Reservado pra você"),
         el("h3", "", "Obrigado, " + primeiro + "."),
         el("p", "ob-texto", "Uma casa vira lar aos poucos: com cada objeto que chega, cada pessoa que entra e cada lembrança que fica. Quando a gente usar " + artigo(p.nome) + ", vai lembrar de você e desse carinho que chegou antes mesmo da festa."),
         el("p", "ob-texto", "Obrigado por fazer parte do começo da nossa história nessa casa. Ela já tem um pedacinho seu."),
@@ -459,7 +464,7 @@
       ac.appendChild(bp);
       ac.appendChild(botaoCartao(p, p.valor));
       esc.append(ac, pixArea);
-      d.appendChild(esc);
+      if (!pago) d.appendChild(esc);
       const fim = el("div", "acoes"); const b = el("button", "btn ghost", "Fechar"); b.type = "button"; b.addEventListener("click", fechar);
       fim.appendChild(b); d.appendChild(fim);
     });
