@@ -561,3 +561,11 @@ body.trancada .volta-planta{display:none!important}
   .cd-fila{margin:0 -12px;padding:0 12px 4px}
   .cd-fila .gift{flex:0 0 42%}
 }
+
+/* Pix: copia e cola sempre visível e fácil de copiar (celular e navegador do WhatsApp/Instagram) */
+dialog{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pix-box code{-webkit-user-select:all;user-select:all;cursor:text}
+@media (max-width:860px){
+  .pix-box > div:not(.qr){order:1;width:100%}
+  .pix-box .qr{order:2;justify-self:center}
+}
