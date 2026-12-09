@@ -160,7 +160,7 @@ window.CASA = {
     { id: "p23", tipo: "item", categoria: "Eletros", nome: "Mixer de mão", descricao: "Com copo e batedor", valor: 180, link: "" },
     { id: "p24", tipo: "item", categoria: "Eletros", nome: "Processador de alimentos", descricao: "Pica, rala e fatia", valor: 300, link: "" },
     { id: "p25", tipo: "item", categoria: "Eletros", nome: "Chaleira elétrica", descricao: "Pro chá e pro café coado", valor: 140, link: "" },
-    { id: "c90", tipo: "cota", categoria: "Sala", nome: "Sofá novo", descricao: "Sua cota = um pedacinho do sofá onde a gente vai ver todo jogo do Galo (e cochilar no meio do filme) 🛋️", valor: 100, link: "" },
+    { id: "c90", tipo: "cota", categoria: "Sala", nome: "Sofá novo", descricao: "Sua cota = um pedacinho do sofá onde a gente vai ver todo jogo do Galo (e cochilar no meio do filme) 🛋️", valor: 200, link: "" },
     { id: "p27", tipo: "item", categoria: "Eletros", nome: "Aspirador de pó vertical", descricao: "Pra casa ficar brilhando", valor: 450, link: "" },
     { id: "p28", tipo: "item", categoria: "Eletros", nome: "Robô aspirador", descricao: "O sonho de qualquer casa", valor: 1200, link: "" },
     { id: "p29", tipo: "item", categoria: "Eletros", nome: "Ferro de passar", descricao: "A vapor", valor: 180, link: "" },
